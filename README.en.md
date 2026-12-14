@@ -18,7 +18,7 @@
 
 - 17,833 people died in 213,497 crashes recorded by the Federal Highway Police (PRF) from 2023 to 2025, about 16.3 per day. That is 8.35 deaths per 100 crashes.
 - Head-on collisions kill 39.7 people per 100 crashes, about 9 times rear-end collisions (4.7), the most common type.
-- A logistic regression with seven conditions at once shows that, holding the others equal, the odds of a fatal crash are 7.1 times higher for head-on collisions, 9.7 times for pedestrian run-overs, 2.1 times in rural areas and 1.6 times at night.
+- A logistic regression with seven conditions at once gives, holding the others equal, an odds ratio for a fatal crash of 7.1 for head-on collisions and 9.7 for pedestrian run-overs (versus other crash types), 2.1 in rural areas and 1.6 at night. An odds ratio of 7.1 does not mean the probability of a death is 7.1 times higher.
 - In São Paulo state, pedestrian run-overs account for 36% of deaths on federal highways, and 64% of deaths happen between 6 pm and 6 am.
 
 ## SQL highlight

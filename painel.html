@@ -385,7 +385,7 @@ td.anos { letter-spacing: 0.02em; }
       <li><span class="ind-rotulo">Mortes a cada 100 acidentes</span><span class="ind-valor">8,35</span><span class="ind-contexto">7,2% dos acidentes tiveram pelo menos uma morte.</span></li>
       <li><span class="ind-rotulo">À noite (18h às 6h)</span><span class="ind-valor">11,5<small>a cada 100</small></span><span class="ind-contexto">De dia, 6,2. A noite tem 41% dos acidentes e 56% das mortes.</span></li>
       <li><span class="ind-rotulo">De janeiro a outubro de 2026</span><span class="ind-valor">3,4<small>% mais mortes</small></span><span class="ind-contexto">Contra os mesmos meses de 2025 (5.140 mortes em 2026). Ano parcial, fora das outras contas.</span></li>
-      <li><span class="ind-rotulo">São Paulo</span><span class="ind-valor">680<small>mortes</small></span><span class="ind-contexto">4,8 a cada 100 acidentes, 26&ordm; entre 27 UFs, e 35,3% das mortes do estado ficam em 10 trechos de 10 km.</span></li>
+      <li><span class="ind-rotulo">São Paulo</span><span class="ind-valor">680<small>mortes</small></span><span class="ind-contexto">4,8 a cada 100 acidentes (2&ordf; menor taxa entre 27 UFs), e 35,3% das mortes do estado ficam em 10 trechos de 10 km.</span></li>
     </ul>
   </section>
 
@@ -488,7 +488,7 @@ td.anos { letter-spacing: 0.02em; }
     <div class="secao-cabeca">
       <span class="num">Pergunta 5</span>
       <h2 id="s5">Juntando tudo, o que mais aumenta a chance de morte?</h2>
-      <p class="resposta">Uma regressão logística olha as condições ao mesmo tempo. Mantidas as outras iguais, a chance de o acidente ter morte é <strong>9,7 vezes maior no atropelamento</strong> e 7,1 vezes na colisão frontal. À noite, 1,6 vezes.</p>
+      <p class="resposta">Uma regressão logística olha as condições ao mesmo tempo. Mantidas as outras iguais, a razão de chances de morte é <strong>9,7 no atropelamento</strong> e 7,1 na colisão frontal, comparados aos outros tipos. À noite, 1,6, comparada ao dia. A razão de chances compara a chance de haver morte com a de não haver: 7,1 na colisão frontal não quer dizer uma probabilidade de morte 7,1 vezes maior.</p>
       <p class="apoio">Vale para o Brasil todo, com os 213.497 acidentes de 2023 a 2025. O ponto é a estimativa; o traço, o intervalo de 95%. À direita da linha tracejada, a chance aumenta.</p>
     </div>
     <div class="painel">
@@ -848,7 +848,7 @@ td.anos { letter-spacing: 0.02em; }
       li.appendChild(eixo);
       li.appendChild(el("span", "chance-valor", num(m[1], 2)));
       var linhas = [m[0], "Razão de chances: " + num(m[1], 2), "Intervalo de 95%: " + num(m[2], 2) + " a " + num(m[3], 2),
-        m[1] >= 1 ? "Chance de morte " + num(m[1], 1) + " vezes maior" : "Chance de morte menor"];
+        m[1] >= 1 ? "Acima de 1: aumenta a chance de morte" : "Abaixo de 1: diminui a chance de morte"];
       li.appendChild(el("span", "so-leitor", ". " + linhas.slice(1).join(". ")));
       ligarDica(li, linhas);
       ul.appendChild(li);

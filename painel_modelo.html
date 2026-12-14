@@ -385,7 +385,7 @@ td.anos { letter-spacing: 0.02em; }
       <li><span class="ind-rotulo">Mortes a cada 100 acidentes</span><span class="ind-valor">$mortos_por_100</span><span class="ind-contexto">$pct_acidentes_com_morte% dos acidentes tiveram pelo menos uma morte.</span></li>
       <li><span class="ind-rotulo">À noite (18h às 6h)</span><span class="ind-valor">$taxa_noite<small>a cada 100</small></span><span class="ind-contexto">De dia, $taxa_dia. A noite tem $pct_acid_noite% dos acidentes e $pct_mortes_noite% das mortes.</span></li>
       <li><span class="ind-rotulo">De janeiro a $parcial_ate</span><span class="ind-valor">$parcial_var_mortos_abs<small>% $parcial_var_mortos_sinal mortes</small></span><span class="ind-contexto">Contra os mesmos meses de 2025 ($parcial_mortos mortes em 2026). Ano parcial, fora das outras contas.</span></li>
-      <li><span class="ind-rotulo">São Paulo</span><span class="ind-valor">$sp_mortos<small>mortes</small></span><span class="ind-contexto">$sp_taxa a cada 100 acidentes, $sp_pos_taxa&ordm; entre 27 UFs, e $sp_top10_pct% das mortes do estado ficam em 10 trechos de 10 km.</span></li>
+      <li><span class="ind-rotulo">São Paulo</span><span class="ind-valor">$sp_mortos<small>mortes</small></span><span class="ind-contexto">$sp_taxa a cada 100 acidentes ($sp_pos_taxa_menor&ordf; menor taxa entre 27 UFs), e $sp_top10_pct% das mortes do estado ficam em 10 trechos de 10 km.</span></li>
     </ul>
   </section>
 
@@ -488,7 +488,7 @@ td.anos { letter-spacing: 0.02em; }
     <div class="secao-cabeca">
       <span class="num">Pergunta 5</span>
       <h2 id="s5">Juntando tudo, o que mais aumenta a chance de morte?</h2>
-      <p class="resposta">Uma regressão logística olha as condições ao mesmo tempo. Mantidas as outras iguais, a chance de o acidente ter morte é <strong>$rc_atropelamento vezes maior no atropelamento</strong> e $rc_frontal vezes na colisão frontal. À noite, $rc_noite vezes.</p>
+      <p class="resposta">Uma regressão logística olha as condições ao mesmo tempo. Mantidas as outras iguais, a razão de chances de morte é <strong>$rc_atropelamento no atropelamento</strong> e $rc_frontal na colisão frontal, comparados aos outros tipos. À noite, $rc_noite, comparada ao dia. A razão de chances compara a chance de haver morte com a de não haver: $rc_frontal na colisão frontal não quer dizer uma probabilidade de morte $rc_frontal vezes maior.</p>
       <p class="apoio">Vale para o Brasil todo, com os $acidentes acidentes de $periodo. O ponto é a estimativa; o traço, o intervalo de 95%. À direita da linha tracejada, a chance aumenta.</p>
     </div>
     <div class="painel">
@@ -848,7 +848,7 @@ td.anos { letter-spacing: 0.02em; }
       li.appendChild(eixo);
       li.appendChild(el("span", "chance-valor", num(m[1], 2)));
       var linhas = [m[0], "Razão de chances: " + num(m[1], 2), "Intervalo de 95%: " + num(m[2], 2) + " a " + num(m[3], 2),
-        m[1] >= 1 ? "Chance de morte " + num(m[1], 1) + " vezes maior" : "Chance de morte menor"];
+        m[1] >= 1 ? "Acima de 1: aumenta a chance de morte" : "Abaixo de 1: diminui a chance de morte"];
       li.appendChild(el("span", "so-leitor", ". " + linhas.slice(1).join(". ")));
       ligarDica(li, linhas);
       ul.appendChild(li);

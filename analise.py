@@ -472,6 +472,7 @@ def calcular_numeros(r):
     sp = uf[uf["uf"] == "SP"].iloc[0]
     sp_pos_mortes = int((uf["mortos"] > sp["mortos"]).sum()) + 1
     sp_pos_taxa = int((uf["mortos_por_100"] > sp["mortos_por_100"]).sum()) + 1
+    sp_pos_taxa_menor = int((uf["mortos_por_100"] < sp["mortos_por_100"]).sum()) + 1
 
     # trechos
     tbr_ = trechos[trechos["escopo"] == "BR"]
@@ -597,6 +598,7 @@ def calcular_numeros(r):
         "sp_taxa": br(sp["mortos_por_100"]),
         "sp_pos_mortes": str(sp_pos_mortes),
         "sp_pos_taxa": str(sp_pos_taxa),
+        "sp_pos_taxa_menor": str(sp_pos_taxa_menor),
         "trecho1": nome_trecho(t1),
         "trecho1_municipio": cidade(t1["municipio"]),
         "trecho1_mortos": inteiro(t1["mortos"]),
@@ -680,16 +682,18 @@ def calcular_numeros(r):
         f"O trecho com mais mortes no Brasil foi {t['trecho1']} ({t['trecho1_municipio']}), com {t['trecho1_mortos']} "
         f"mortes em {t['trecho1_acidentes']} acidentes.",
         f"São Paulo: {t['sp_acidentes']} acidentes e {t['sp_mortos']} mortes nas rodovias federais do estado "
-        f"({t['sp_taxa']} a cada 100, {t['sp_pos_taxa']}º maior taxa entre as 27 UFs). Os 10 trechos de 10 km com mais "
+        f"({t['sp_taxa']} a cada 100, {t['sp_pos_taxa_menor']}ª menor taxa entre as 27 UFs). Os 10 trechos de 10 km com mais "
         f"mortes somam {t['sp_top10_mortos']} mortes ({t['sp_top10_pct']}% do estado), {t['sp_br_top_qtd']} deles na "
         f"{t['sp_br_top']}, e {t['sp_top10_todos_anos']} dos 10 tiveram morte nos três anos. O primeiro é "
         f"{t['sp_trecho1']} ({t['sp_trecho1_municipio']}): {t['sp_trecho1_mortos']} mortes. Atropelamento de pedestre "
         f"responde por {t['sp_pct_atrop']}% das mortes em SP, e {t['sp_pct_mortes_noite']}% das mortes no estado "
         f"acontecem entre 18h e 6h.",
         f"Modelo: uma regressão logística com todos os acidentes de 2023 a 2025 compara as condições ao mesmo tempo. "
-        f"Mantidas as outras iguais, a chance de um acidente ter morte é {t['rc_frontal']} vezes maior na colisão "
-        f"frontal, {t['rc_atropelamento']} vezes no atropelamento, {t['rc_noite']} vezes à noite, "
-        f"{t['rc_pista_simples']} vezes em pista simples e {t['rc_rural']} vezes em área rural. Chuva ou garoa: "
+        f"Mantidas as outras iguais, a razão de chances de morte é {t['rc_frontal']} na colisão frontal e "
+        f"{t['rc_atropelamento']} no atropelamento (comparados aos outros tipos), {t['rc_noite']} à noite (comparada "
+        f"ao dia), {t['rc_pista_simples']} em pista simples e {t['rc_rural']} em área rural. A razão de chances compara "
+        f"a chance de haver morte com a de não haver; por isso, {t['rc_frontal']} na colisão frontal não quer dizer "
+        f"uma probabilidade de morte {t['rc_frontal']} vezes maior. Chuva ou garoa: "
         f"{t['rc_chuva']} (intervalo de 95% de {t['rc_chuva_ic']}), {t['chuva_leitura']}",
     ]
     recomendacao = [
