@@ -1,0 +1,12 @@
+﻿medida,recorte,acidentes,mortos,valor,ic95_inferior,ic95_superior
+"Razão noite/dia, mesmo trecho (Mantel-Haenszel)",Os três corredores,12113,579,2.92,2.41,3.54
+"Razão noite/dia, sem separar por trecho",Os três corredores,12113,579,3.01,2.48,3.67
+"Razão noite/dia, mesmo trecho, sem atropelamentos",Os três corredores,11472,340,1.95,1.54,2.55
+"Mortes a cada 100 acidentes, dia",BR-116 Dutra,3916,68,1.74,1.26,2.32
+"Mortes a cada 100 acidentes, noite",BR-116 Dutra,2874,208,7.24,6.18,8.88
+"Mortes a cada 100 acidentes, dia",BR-116 Régis Bittencourt,1901,72,3.79,2.94,4.89
+"Mortes a cada 100 acidentes, noite",BR-116 Régis Bittencourt,1450,122,8.41,6.73,10.55
+"Mortes a cada 100 acidentes, dia",BR-381 Fernão Dias,1179,41,3.48,2.03,4.76
+"Mortes a cada 100 acidentes, noite",BR-381 Fernão Dias,793,68,8.58,4.62,12.58
+"Mortes a cada 100 acidentes, dia",Os três corredores,6996,181,2.59,2.09,3.23
+"Mortes a cada 100 acidentes, noite",Os três corredores,5117,398,7.78,6.75,9.15

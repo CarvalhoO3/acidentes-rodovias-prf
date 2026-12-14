@@ -79,13 +79,13 @@ FAIXAS = ["0h a 3h", "3h a 6h", "6h a 9h", "9h a 12h", "12h a 15h", "15h a 18h",
           "18h a 21h", "21h a 24h"]
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
 
-# mesma família de cores do portfólio
-TINTA = "#18202D"
-GRAFITE = "#475163"
-COBALTO = "#2B45D8"
-CINZA = "#9AA1AD"
-MARCA = "#F2C230"
-GRADE = "#E3E6E0"
+# cores próprias deste projeto: asfalto, laranja de sinalização e o verde das placas
+TINTA = "#1E2124"
+GRAFITE = "#50555C"
+LARANJA = "#C2410C"
+CINZA = "#A3A7AE"
+VERDE = "#0B6B3A"
+GRADE = "#E6E2DA"
 
 plt.rcParams.update({
     "font.size": 11,
@@ -196,8 +196,10 @@ def carregar_banco():
     BANCO.unlink(missing_ok=True)
     con = sqlite3.connect(BANCO)
     print("Conferência dos dados (um arquivo por ano)")
+    conferencia = []
     for ano in ANOS_COMPLETOS + [ANO_PARCIAL]:
         df, c = preparar(ler_ano(ano), ano)
+        conferencia.append({"ano": ano, **c})
         ultimo = df["data"].max()
         print(f"  {ano}{' (parcial)' if ano == ANO_PARCIAL else ''}: {inteiro(c['linhas'])} acidentes até {ultimo}; "
               f"{c['id_repetido']} ids repetidos, {c['data_invalida']} datas inválidas, "
@@ -210,6 +212,8 @@ def carregar_banco():
               f"{c['morto_sem_fatal']} com morto sem a classificação fatal "
               f"({c['classificacao_vazia']} com classificação vazia)")
         df.to_sql("acidentes", con, index=False, if_exists="append")
+    RESULTADOS.mkdir(exist_ok=True)
+    pd.DataFrame(conferencia).to_csv(RESULTADOS / "conferencia_dados.csv", index=False, encoding="utf-8-sig")
     con.execute("CREATE INDEX idx_ano ON acidentes (parcial, uf)")
     con.commit()
     return con
@@ -255,7 +259,7 @@ def grafico_tipos(tipos, media):
     df = tipos[(tipos["escopo"] == "BR") & (tipos["acidentes"] >= 300)]
     df = df.sort_values("mortos_por_100", ascending=False)
     fig, ax = plt.subplots(figsize=(10, 6.6))
-    cores = [COBALTO if v >= media else CINZA for v in df["mortos_por_100"]]
+    cores = [LARANJA if v >= media else CINZA for v in df["mortos_por_100"]]
     rotulos = [f"{br(t)}   ({inteiro(m)} mortes em {inteiro(a)} acidentes)"
                for t, m, a in zip(df["mortos_por_100"], df["mortos"], df["acidentes"])]
     barras_horizontais(ax, df["tipo"], df["mortos_por_100"], rotulos, cores,
@@ -271,7 +275,7 @@ def grafico_causas(causas, media):
     """As 12 causas que mais mataram (total de mortes) com a taxa ao lado."""
     df = causas[causas["escopo"] == "BR"].sort_values("mortos", ascending=False).head(12)
     fig, ax = plt.subplots(figsize=(10, 7))
-    cores = [COBALTO if v >= media else CINZA for v in df["mortos_por_100"]]
+    cores = [LARANJA if v >= media else CINZA for v in df["mortos_por_100"]]
     rotulos = [f"{inteiro(m)} mortes   ({br(t)} a cada 100)"
                for m, t in zip(df["mortos"], df["mortos_por_100"])]
     barras_horizontais(ax, [quebrar(c, 40) for c in df["causa"]], df["mortos"], rotulos, cores,
@@ -284,7 +288,7 @@ def grafico_causas(causas, media):
 def grafico_dia_hora(dia_hora, escopo, nome, titulo):
     df = dia_hora[dia_hora["escopo"] == escopo]
     tabela = df.pivot(index="dia_semana", columns="faixa", values="mortos_por_100")
-    mapa = LinearSegmentedColormap.from_list("cobalto", ["#EEF0FB", "#8C9BE8", COBALTO, "#14227A"])
+    mapa = LinearSegmentedColormap.from_list("laranja", ["#FDF1E7", "#F4A66A", LARANJA, "#5E1B04"])
     fig, ax = plt.subplots(figsize=(10, 4.4))
     img = ax.imshow(tabela.values, cmap=mapa, aspect="auto", vmin=0)
     limite = tabela.values.max()
@@ -310,7 +314,7 @@ def grafico_dia_hora(dia_hora, escopo, nome, titulo):
 def grafico_trechos_sp(trechos):
     df = trechos[trechos["escopo"] == "SP"].head(12)
     fig, ax = plt.subplots(figsize=(10, 6.2))
-    cores = [MARCA if i == 0 else COBALTO for i in range(len(df))]
+    cores = [VERDE if i == 0 else LARANJA for i in range(len(df))]
     nomes = [f"{nome_trecho(l)}\n{cidade(l['municipio'])}" for _, l in df.iterrows()]
     rotulos = [f"{int(m)} mortes, {inteiro(a)} acidentes ({br(t)} a cada 100)"
                for m, a, t in zip(df["mortos"], df["acidentes"], df["mortos_por_100"])]
@@ -323,7 +327,7 @@ def grafico_trechos_sp(trechos):
 def grafico_uf(uf, media):
     df = uf.sort_values("mortos_por_100", ascending=False)
     fig, ax = plt.subplots(figsize=(10, 4.2))
-    cores = [MARCA if u == "SP" else (COBALTO if v >= media else CINZA)
+    cores = [VERDE if u == "SP" else (LARANJA if v >= media else CINZA)
              for u, v in zip(df["uf"], df["mortos_por_100"])]
     ax.bar(range(len(df)), df["mortos_por_100"], color=cores, width=0.7)
     ax.set_xticks(range(len(df)))
@@ -333,7 +337,7 @@ def grafico_uf(uf, media):
     ax.grid(axis="y", color=GRADE)
     ax.set_axisbelow(True)
     ax.set_ylabel("mortes a cada 100 acidentes")
-    ax.set_title("Mortes a cada 100 acidentes por estado, 2023 a 2025 (SP em amarelo)")
+    ax.set_title("Mortes a cada 100 acidentes por estado, 2023 a 2025 (SP em verde)")
     salvar(fig, "uf_mortos_por_100.png")
 
 
@@ -342,8 +346,8 @@ def grafico_anual(geral, parcial_ate):
     fig, ax = plt.subplots(figsize=(8, 3.8))
     for x, linha in enumerate(df.itertuples()):
         parcial = bool(linha.parcial)
-        ax.bar(x, linha.mortos, width=0.6, color="white" if parcial else COBALTO,
-               edgecolor=COBALTO, hatch="//" if parcial else None, linewidth=1.2)
+        ax.bar(x, linha.mortos, width=0.6, color="white" if parcial else LARANJA,
+               edgecolor=LARANJA, hatch="//" if parcial else None, linewidth=1.2)
         ax.text(x, linha.mortos, f"{inteiro(linha.mortos)}\n{br(linha.mortos_por_100)} a cada 100",
                 ha="center", va="bottom", fontsize=9)
     ax.set_xticks(range(len(df)))
@@ -407,6 +411,152 @@ def regressao_logistica(con):
     print(f"\nRegressão logística: chance de o acidente ter morte ({inteiro(len(base))} acidentes, "
           f"{inteiro(y.sum())} com morte)\n{tabela.to_string(index=False)}")
     return tabela
+
+
+# ---------- pergunta principal: a noite no mesmo trecho ----------
+
+SEMENTE = 2026     # sorteios com semente fixa: rodar de novo dá os mesmos intervalos
+SORTEIOS = 10_000
+
+
+def razao_mh(n0, d0, n1, d1):
+    """Razão de Mantel-Haenszel das mortes por acidente, noite x dia, somando os trechos.
+    n = acidentes, d = mortes; 0 = dia, 1 = noite. Cada trecho só é comparado com ele mesmo."""
+    total = n0 + n1
+    return (d1 * n0 / total).sum() / (d0 * n1 / total).sum()
+
+
+def por_trecho(base):
+    """Soma a base (um acidente por linha) em arrays por trecho: n0, d0, n1, d1."""
+    grupo = pd.factorize(base["corredor"] + "|" + base["km_inicio"].astype(str))[0]
+    noite = base["noite"].to_numpy(dtype=float)
+    mortos = base["mortos"].to_numpy(dtype=float)
+    n1 = np.bincount(grupo, weights=noite)
+    n0 = np.bincount(grupo) - n1
+    d1 = np.bincount(grupo, weights=noite * mortos)
+    d0 = np.bincount(grupo, weights=mortos) - d1
+    return n0, d0, n1, d1
+
+
+def ic_por_trecho(n0, d0, n1, d1, rng):
+    """Intervalo de 95% por bootstrap em blocos: sorteia trechos inteiros com reposição.
+    Acidentes do mesmo trecho não são independentes; sortear o trecho respeita isso."""
+    idx = rng.integers(0, len(n0), (SORTEIOS, len(n0)))
+    total = n0 + n1
+    mh = (d1 * n0 / total)[idx].sum(axis=1) / (d0 * n1 / total)[idx].sum(axis=1)
+    bruta = (d1[idx].sum(axis=1) / n1[idx].sum(axis=1)) / (d0[idx].sum(axis=1) / n0[idx].sum(axis=1))
+    return np.percentile(mh, [2.5, 97.5]), np.percentile(bruta, [2.5, 97.5])
+
+
+def noite_mesmo_trecho(con, r):
+    """Fernão Dias, Dutra e Régis (SP): a noite tem mais mortes por acidente que o dia no mesmo trecho?
+    Estimativa de Mantel-Haenszel, intervalo por bootstrap de trechos e teste de permutação
+    (sorteia de novo o rótulo noite/dia dentro de cada trecho). Salva resultados/14_*.csv."""
+    tab = r["12_noite_mesmo_trecho"]
+    base = pd.read_sql_query((SQL / "modelo" / "base_noite_corredores.sql").read_text(encoding="utf-8"), con)
+    rng = np.random.default_rng(SEMENTE)
+
+    n0, d0, n1, d1 = por_trecho(base)
+    mh = razao_mh(n0, d0, n1, d1)
+    # a mesma conta a partir da tabela do SQL tem de dar o mesmo número
+    sql_mh = razao_mh(*(tab[c].to_numpy(dtype=float) for c in
+                        ["acidentes_dia", "mortos_dia", "acidentes_noite", "mortos_noite"]))
+    assert abs(mh - sql_mh) < 1e-9, "a base por acidente e o SQL 12 não batem"
+    bruta = (d1.sum() / n1.sum()) / (d0.sum() / n0.sum())
+    ic_mh, ic_bruta = ic_por_trecho(n0, d0, n1, d1, rng)
+
+    # sem atropelamentos: o pedestre na pista é muito mais comum à noite
+    sem = base[base["atropelamento"] == 0]
+    s_n0, s_d0, s_n1, s_d1 = por_trecho(sem)
+    mh_sem = razao_mh(s_n0, s_d0, s_n1, s_d1)
+    ic_sem, _ = ic_por_trecho(s_n0, s_d0, s_n1, s_d1, rng)
+
+    # teste de permutação: se a hora não importasse dentro do trecho, embaralhar o rótulo
+    # noite/dia entre os acidentes do mesmo trecho daria razões tão altas quanto a observada
+    grupo = pd.factorize(base["corredor"] + "|" + base["km_inicio"].astype(str))[0]
+    ordem = np.argsort(grupo, kind="stable")
+    g, noite, mortos = grupo[ordem], base["noite"].to_numpy(dtype=float)[ordem], base["mortos"].to_numpy(dtype=float)[ordem]
+    tamanho = np.bincount(g)
+    soma_mortos = np.bincount(g, weights=mortos)
+    perm = np.empty(SORTEIOS)
+    for i in range(SORTEIOS):
+        embaralhado = noite[np.argsort(g + rng.random(len(g)))]  # troca só dentro de cada trecho
+        p1 = np.bincount(g, weights=embaralhado)
+        q1 = np.bincount(g, weights=embaralhado * mortos)
+        perm[i] = razao_mh(tamanho - p1, soma_mortos - q1, p1, q1)
+    extremos = int((np.abs(np.log(perm)) >= abs(np.log(mh))).sum())
+    p_valor = (extremos + 1) / (SORTEIOS + 1)
+
+    # taxa de cada corredor, de dia e de noite, com intervalo por bootstrap de trechos
+    linhas = []
+    for nome, grupo_c in list(tab.groupby("corredor")) + [("Os três corredores", tab)]:
+        a0, m0 = grupo_c["acidentes_dia"].to_numpy(float), grupo_c["mortos_dia"].to_numpy(float)
+        a1, m1 = grupo_c["acidentes_noite"].to_numpy(float), grupo_c["mortos_noite"].to_numpy(float)
+        idx = rng.integers(0, len(grupo_c), (SORTEIOS, len(grupo_c)))
+        for periodo, a, m in [("dia", a0, m0), ("noite", a1, m1)]:
+            boot = 100 * m[idx].sum(axis=1) / a[idx].sum(axis=1)
+            lo, hi = np.percentile(boot, [2.5, 97.5])
+            linhas.append({"medida": f"Mortes a cada 100 acidentes, {periodo}", "recorte": nome,
+                           "acidentes": int(a.sum()), "mortos": int(m.sum()),
+                           "valor": round(100 * m.sum() / a.sum(), 2),
+                           "ic95_inferior": round(lo, 2), "ic95_superior": round(hi, 2)})
+
+    pct_atrop = base.groupby("noite")["atropelamento"].mean() * 100
+    estat = pd.DataFrame([
+        {"medida": "Razão noite/dia, mesmo trecho (Mantel-Haenszel)", "recorte": "Os três corredores",
+         "acidentes": len(base), "mortos": int(base["mortos"].sum()),
+         "valor": round(mh, 2), "ic95_inferior": round(ic_mh[0], 2), "ic95_superior": round(ic_mh[1], 2)},
+        {"medida": "Razão noite/dia, sem separar por trecho", "recorte": "Os três corredores",
+         "acidentes": len(base), "mortos": int(base["mortos"].sum()),
+         "valor": round(bruta, 2), "ic95_inferior": round(ic_bruta[0], 2), "ic95_superior": round(ic_bruta[1], 2)},
+        {"medida": "Razão noite/dia, mesmo trecho, sem atropelamentos", "recorte": "Os três corredores",
+         "acidentes": len(sem), "mortos": int(sem["mortos"].sum()),
+         "valor": round(mh_sem, 2), "ic95_inferior": round(ic_sem[0], 2), "ic95_superior": round(ic_sem[1], 2)},
+    ] + linhas)
+    estat.to_csv(RESULTADOS / "14_noite_mesmo_trecho_estatistica.csv", index=False, encoding="utf-8-sig")
+    teste = pd.DataFrame([{
+        "teste": "Permutação do rótulo noite/dia dentro de cada trecho (bicaudal, escala log)",
+        "razao_observada": round(mh, 2), "sorteios": SORTEIOS, "sorteios_tao_extremos": extremos,
+        "maior_razao_sorteada": round(perm.max(), 2), "p_valor": round(p_valor, 5),
+        "trechos": len(n0), "semente": SEMENTE,
+        "pct_atropelamento_noite": round(pct_atrop.loc[1], 1), "pct_atropelamento_dia": round(pct_atrop.loc[0], 1),
+    }])
+    teste.to_csv(RESULTADOS / "15_teste_permutacao.csv", index=False, encoding="utf-8-sig")
+    print(f"\nNoite x dia no mesmo trecho (Fernão Dias, Dutra, Régis)\n{estat.to_string(index=False)}"
+          f"\n{teste.T.to_string(header=False)}")
+    return estat, teste
+
+
+def grafico_noite_corredores(estat):
+    """Mortes a cada 100 acidentes, dia e noite, por corredor, com intervalo de 95%."""
+    df = estat[estat["medida"].str.startswith("Mortes a cada 100")]
+    nomes = list(dict.fromkeys(df["recorte"]))
+    fig, ax = plt.subplots(figsize=(10, 4.2))
+    for y, nome in enumerate(nomes):
+        dia = df[(df["recorte"] == nome) & df["medida"].str.endswith("dia")].iloc[0]
+        noite = df[(df["recorte"] == nome) & df["medida"].str.endswith("noite")].iloc[0]
+        ax.plot([dia["valor"], noite["valor"]], [y, y], color=GRADE, linewidth=6, solid_capstyle="round", zorder=1)
+        for linha, cor, lado in [(dia, CINZA, "right"), (noite, LARANJA, "left")]:
+            ax.plot([linha["ic95_inferior"], linha["ic95_superior"]], [y, y], color=cor, linewidth=2, zorder=2)
+            ax.scatter([linha["valor"]], [y], s=90, color=cor, zorder=3, edgecolor="white", linewidth=1.5)
+            x = linha["ic95_superior"] if lado == "left" else linha["ic95_inferior"]
+            ax.text(x, y + 0.28, f"  {br(linha['valor'])}  " if lado == "left" else f"{br(linha['valor'])}  ",
+                    ha=lado, va="center", fontsize=9.5, color=TINTA)
+    ax.set_yticks(range(len(nomes)))
+    ax.set_yticklabels(nomes, fontweight="normal")
+    ax.get_yticklabels()[-1].set_fontweight("bold")
+    ax.invert_yaxis()
+    ax.set_ylim(len(nomes) - 0.4, -0.7)
+    ax.set_xlim(0, df["ic95_superior"].max() * 1.15)
+    ax.grid(axis="x", color=GRADE)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("mortes a cada 100 acidentes (traço: intervalo de 95% por bootstrap de trechos)")
+    ax.scatter([], [], color=CINZA, label="dia (6h às 18h)")
+    ax.scatter([], [], color=LARANJA, label="noite (18h às 6h)")
+    ax.legend(loc="lower right", frameon=False)
+    ax.set_title("Fernão Dias, Dutra e Régis em SP: mortes a cada 100 acidentes, de dia e de noite\n2023 a 2025")
+    salvar(fig, "noite_dia_corredores.png")
 
 
 def calcular_numeros(r):
@@ -526,6 +676,25 @@ def calcular_numeros(r):
 
     def rc(v):
         return br(mod.loc[v, "razao_de_chances"], 1)
+
+    # pergunta principal: noite x dia no mesmo trecho, e o ranking testado no ano seguinte
+    est = r["14_noite_mesmo_trecho_estatistica"].set_index(["medida", "recorte"])
+    teste = r["15_teste_permutacao"].iloc[0]
+    tres = "Os três corredores"
+
+    def est_linha(medida, recorte=tres):
+        return est.loc[(medida, recorte)]
+    pp = est_linha("Razão noite/dia, mesmo trecho (Mantel-Haenszel)")
+    pp_bruta = est_linha("Razão noite/dia, sem separar por trecho")
+    pp_sem = est_linha("Razão noite/dia, mesmo trecho, sem atropelamentos")
+    pp_dia = est_linha("Mortes a cada 100 acidentes, dia")
+    pp_noite = est_linha("Mortes a cada 100 acidentes, noite")
+    p_texto = ("menor que 0,001" if teste["p_valor"] < 0.001 else br(teste["p_valor"], 3))
+    seguinte = r["13_ranking_ano_seguinte"]
+    top10 = seguinte[seguinte["posicao"] == 10].iloc[0]
+
+    conferencia = pd.read_csv(RESULTADOS / "conferencia_dados.csv")
+    pessoas_erro = conferencia[conferencia["ano"].isin(ANOS_COMPLETOS)]["pessoas_nao_soma"]
 
     var_acid = 100 * (soma.loc[2026, "acidentes"] / soma.loc[2025, "acidentes"] - 1)
     var_mortos = 100 * (soma.loc[2026, "mortos"] / soma.loc[2025, "mortos"] - 1)
@@ -647,16 +816,49 @@ def calcular_numeros(r):
         "rc_rural": rc("rural"),
         "rc_chuva": br(mod.loc["chuva", "razao_de_chances"], 2),
         "rc_fim_de_semana": rc("fim_de_semana"),
-        "chuva_leitura": ("ou seja, o acidente na chuva teve chance menor de morte; os dados não dizem o motivo "
-                          "(uma hipótese é que se dirige mais devagar)."
+        "chuva_leitura": ("o acidente na chuva teve chance menor de morte, e os dados não dizem o motivo."
                           if mod.loc["chuva", "ic95_superior"] < 1 else
                           "sem diferença clara em relação aos outros tempos."
                           if mod.loc["chuva", "ic95_inferior"] <= 1 else
-                          "ou seja, chance maior de morte na chuva."),
+                          "chance maior de morte na chuva."),
         "rc_chuva_ic": f"{br(mod.loc['chuva', 'ic95_inferior'], 2)} a {br(mod.loc['chuva', 'ic95_superior'], 2)}",
+        "pessoas_nao_soma_min": inteiro(pessoas_erro.min()),
+        "pessoas_nao_soma_max": inteiro(pessoas_erro.max()),
+        "pp_razao": br(pp["valor"], 2),
+        "pp_ic": f"{br(pp['ic95_inferior'], 2)} a {br(pp['ic95_superior'], 2)}",
+        "pp_bruta": br(pp_bruta["valor"], 2),
+        "pp_bruta_ic": f"{br(pp_bruta['ic95_inferior'], 2)} a {br(pp_bruta['ic95_superior'], 2)}",
+        "pp_sem_atrop": br(pp_sem["valor"], 2),
+        "pp_sem_atrop_ic": f"{br(pp_sem['ic95_inferior'], 2)} a {br(pp_sem['ic95_superior'], 2)}",
+        "pp_acidentes": inteiro(pp["acidentes"]),
+        "pp_mortos": inteiro(pp["mortos"]),
+        "pp_trechos": inteiro(teste["trechos"]),
+        "pp_taxa_dia": br(pp_dia["valor"]),
+        "pp_taxa_dia_ic": f"{br(pp_dia['ic95_inferior'])} a {br(pp_dia['ic95_superior'])}",
+        "pp_taxa_noite": br(pp_noite["valor"]),
+        "pp_taxa_noite_ic": f"{br(pp_noite['ic95_inferior'])} a {br(pp_noite['ic95_superior'])}",
+        "pp_sorteios": inteiro(teste["sorteios"]),
+        "pp_sorteios_extremos": inteiro(teste["sorteios_tao_extremos"]),
+        "pp_maior_sorteada": br(teste["maior_razao_sorteada"], 2),
+        "pp_p": p_texto,
+        "pp_atrop_noite": br(teste["pct_atropelamento_noite"]),
+        "pp_atrop_dia": br(teste["pct_atropelamento_dia"]),
+        "ho_trechos": inteiro(top10["trechos"]),
+        "ho_pct_trechos": br(100 * 10 / top10["trechos"]),
+        "ho_pct_2023_2024": br(top10["pct_acum_mortes_2023_2024"]),
+        "ho_pct_2025": br(top10["pct_acum_mortes_2025"]),
     }
 
     conclusoes = [
+        f"Pergunta principal: na Fernão Dias, na Dutra e na Régis (parte paulista), no mesmo trecho de 10 km, "
+        f"o acidente à noite teve {t['pp_razao']} vezes as mortes por acidente do dia (intervalo de 95% de "
+        f"{t['pp_ic']}, bootstrap de trechos; teste de permutação com p {t['pp_p']}). Foram {t['pp_taxa_noite']} "
+        f"mortes a cada 100 acidentes à noite e {t['pp_taxa_dia']} de dia, em {t['pp_acidentes']} acidentes e "
+        f"{t['pp_mortos']} mortes. Tirando os atropelamentos ({t['pp_atrop_noite']}% dos acidentes da noite e "
+        f"{t['pp_atrop_dia']}% dos do dia), a razão cai para {t['pp_sem_atrop']} ({t['pp_sem_atrop_ic']}).",
+        f"Ranking testado no ano seguinte: os 10 trechos de SP com mais mortes em 2023 e 2024 "
+        f"({t['ho_pct_trechos']}% dos {t['ho_trechos']} trechos) tiveram {t['ho_pct_2023_2024']}% das mortes "
+        f"desses dois anos e {t['ho_pct_2025']}% das mortes de 2025.",
         f"Tamanho: de 2023 a 2025 a PRF registrou {t['acidentes']} acidentes nas rodovias federais, "
         f"com {t['mortos']} mortes (cerca de {t['mortos_por_dia']} por dia) e {t['feridos_graves']} feridos graves. "
         f"Foram {t['mortos_por_100']} mortes a cada 100 acidentes, e {t['pct_acidentes_com_morte']}% dos acidentes "
@@ -670,7 +872,7 @@ def calcular_numeros(r):
         f"Causa: a que mais matou em número foi \"{t['causa_mais_mortes']}\" ({t['causa_mais_mortes_qtd']} mortes). "
         f"Entre as causas com 1.000 acidentes ou mais, a de maior taxa é \"{t['causa_letal']}\" "
         f"({t['causa_letal_taxa']} mortes a cada 100). Velocidade incompatível teve {t['velocidade_taxa']} e "
-        f"álcool, {t['alcool_taxa']}. A causa vem do registro do policial e indica associação, não prova a causa.",
+        f"álcool, {t['alcool_taxa']}. A causa é a que o policial anotou no local, e o motivo real pode ser outro.",
         f"Quando: entre 18h e 6h acontecem {t['pct_acid_noite']}% dos acidentes e {t['pct_mortes_noite']}% das mortes. "
         f"À noite são {t['taxa_noite']} mortes a cada 100 acidentes, contra {t['taxa_dia']} de dia "
         f"({t['noite_vezes_dia']} vezes; intervalos de 95% de {t['ic_noite']} e {t['ic_dia']}, sem sobreposição). "
@@ -730,6 +932,20 @@ def por_escopo(df, colunas):
     return saida
 
 
+def corredores_painel(estat):
+    """[[corredor, acidentes e mortes de dia, taxa, ic..., o mesmo à noite], ...] para o gráfico do topo."""
+    df = estat[estat["medida"].str.startswith("Mortes a cada 100")]
+    saida = []
+    for nome in dict.fromkeys(df["recorte"]):
+        linha = [nome]
+        for periodo in ["dia", "noite"]:
+            x = df[(df["recorte"] == nome) & df["medida"].str.endswith(periodo)].iloc[0]
+            linha += [int(x["acidentes"]), int(x["mortos"]), float(x["valor"]),
+                      float(x["ic95_inferior"]), float(x["ic95_superior"])]
+        saida.append(linha)
+    return saida
+
+
 def gerar_painel(t, conclusoes, recomendacao, r):
     geral = r["00_visao_geral"]
     total = geral[geral["periodo"] == "2023-2025"].iloc[0]
@@ -765,6 +981,7 @@ def gerar_painel(t, conclusoes, recomendacao, r):
         "estradas": estradas,
         "modelo": r["11_regressao_logistica"][["comparacao", "razao_de_chances", "ic95_inferior",
                                                "ic95_superior"]].values.tolist(),
+        "corredores": corredores_painel(r["14_noite_mesmo_trecho_estatistica"]),
     }
     valores = {chave: html.escape(str(valor)) for chave, valor in t.items()}
     # faixa "peso nas mortes" (larguras em CSS pedem ponto decimal)
@@ -795,6 +1012,7 @@ def main():
     con = carregar_banco()
     r = rodar_consultas(con)
     r["11_regressao_logistica"] = regressao_logistica(con)
+    r["14_noite_mesmo_trecho_estatistica"], r["15_teste_permutacao"] = noite_mesmo_trecho(con, r)
     con.close()
 
     t, conclusoes, recomendacao = calcular_numeros(r)
@@ -808,9 +1026,13 @@ def main():
     grafico_trechos_sp(r["07_trechos"])
     grafico_uf(r["02_uf"], media)
     grafico_anual(r["00_visao_geral"], t["parcial_ate"])
+    grafico_noite_corredores(r["14_noite_mesmo_trecho_estatistica"])
 
     # os 3 números principais, já formatados, para README, painel e portfólio
     destaques = [
+        {"numero": f"{t['pp_razao']}x",
+         "texto": f"as mortes por acidente à noite, contra o dia, no mesmo trecho da Fernão Dias, Dutra ou Régis "
+                  f"(intervalo de 95% de {t['pp_ic']})"},
         {"numero": f"{t['frontal_pct_mortos']}%",
          "texto": f"das mortes vêm da colisão frontal, só {t['frontal_pct_acidentes']}% dos acidentes"},
         {"numero": f"{t['pct_mortes_noite']}%",

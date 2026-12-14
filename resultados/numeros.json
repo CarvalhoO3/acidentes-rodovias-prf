@@ -1,6 +1,10 @@
 {
   "destaques": [
     {
+      "numero": "2,92x",
+      "texto": "as mortes por acidente à noite, contra o dia, no mesmo trecho da Fernão Dias, Dutra ou Régis (intervalo de 95% de 2,41 a 3,54)"
+    },
+    {
       "numero": "31,7%",
       "texto": "das mortes vêm da colisão frontal, só 6,7% dos acidentes"
     },
@@ -130,17 +134,44 @@
     "rc_rural": "2,1",
     "rc_chuva": "0,74",
     "rc_fim_de_semana": "1,1",
-    "chuva_leitura": "ou seja, o acidente na chuva teve chance menor de morte; os dados não dizem o motivo (uma hipótese é que se dirige mais devagar).",
-    "rc_chuva_ic": "0,70 a 0,78"
+    "chuva_leitura": "o acidente na chuva teve chance menor de morte, e os dados não dizem o motivo.",
+    "rc_chuva_ic": "0,70 a 0,78",
+    "pessoas_nao_soma_min": "3.767",
+    "pessoas_nao_soma_max": "3.887",
+    "pp_razao": "2,92",
+    "pp_ic": "2,41 a 3,54",
+    "pp_bruta": "3,01",
+    "pp_bruta_ic": "2,48 a 3,67",
+    "pp_sem_atrop": "1,95",
+    "pp_sem_atrop_ic": "1,54 a 2,55",
+    "pp_acidentes": "12.113",
+    "pp_mortos": "579",
+    "pp_trechos": "65",
+    "pp_taxa_dia": "2,6",
+    "pp_taxa_dia_ic": "2,1 a 3,2",
+    "pp_taxa_noite": "7,8",
+    "pp_taxa_noite_ic": "6,8 a 9,2",
+    "pp_sorteios": "10.000",
+    "pp_sorteios_extremos": "0",
+    "pp_maior_sorteada": "1,38",
+    "pp_p": "menor que 0,001",
+    "pp_atrop_noite": "9,1",
+    "pp_atrop_dia": "2,5",
+    "ho_trechos": "114",
+    "ho_pct_trechos": "8,8",
+    "ho_pct_2023_2024": "36,2",
+    "ho_pct_2025": "32,1"
   },
   "conclusoes": [
+    "Pergunta principal: na Fernão Dias, na Dutra e na Régis (parte paulista), no mesmo trecho de 10 km, o acidente à noite teve 2,92 vezes as mortes por acidente do dia (intervalo de 95% de 2,41 a 3,54, bootstrap de trechos; teste de permutação com p menor que 0,001). Foram 7,8 mortes a cada 100 acidentes à noite e 2,6 de dia, em 12.113 acidentes e 579 mortes. Tirando os atropelamentos (9,1% dos acidentes da noite e 2,5% dos do dia), a razão cai para 1,95 (1,54 a 2,55).",
+    "Ranking testado no ano seguinte: os 10 trechos de SP com mais mortes em 2023 e 2024 (8,8% dos 114 trechos) tiveram 36,2% das mortes desses dois anos e 32,1% das mortes de 2025.",
     "Tamanho: de 2023 a 2025 a PRF registrou 213.497 acidentes nas rodovias federais, com 17.833 mortes (cerca de 16,3 por dia) e 59.348 feridos graves. Foram 8,35 mortes a cada 100 acidentes, e 7,2% dos acidentes tiveram pelo menos uma morte. De janeiro a outubro de 2026, houve 2,8% mais acidentes e 3,4% mais mortes que nos mesmos meses de 2025.",
     "Tipo de acidente: a colisão frontal é 6,7% dos acidentes, mas responde por 31,7% das mortes. Ela mata 39,7 pessoas a cada 100 acidentes, cerca de 9 vezes a colisão traseira (4,7), o tipo mais comum. Atropelamento de pedestre vem logo depois, com 29,4 mortes a cada 100.",
-    "Causa: a que mais matou em número foi \"Transitar na contramão\" (2.743 mortes). Entre as causas com 1.000 acidentes ou mais, a de maior taxa é \"Pedestre andava na pista\" (41,9 mortes a cada 100). Velocidade incompatível teve 10,9 e álcool, 5,3. A causa vem do registro do policial e indica associação, não prova a causa.",
+    "Causa: a que mais matou em número foi \"Transitar na contramão\" (2.743 mortes). Entre as causas com 1.000 acidentes ou mais, a de maior taxa é \"Pedestre andava na pista\" (41,9 mortes a cada 100). Velocidade incompatível teve 10,9 e álcool, 5,3. A causa é a que o policial anotou no local, e o motivo real pode ser outro.",
     "Quando: entre 18h e 6h acontecem 41% dos acidentes e 56% das mortes. À noite são 11,5 mortes a cada 100 acidentes, contra 6,2 de dia (1,9 vezes; intervalos de 95% de 11,3 a 11,8 e 6,0 a 6,3, sem sobreposição). O horário mais letal com 500 acidentes ou mais é sexta-feira, 3h a 6h (16,3 a cada 100). Sábado e domingo concentram 38% das mortes.",
     "Onde: pista simples tem 12,0 mortes a cada 100 acidentes, contra 5,1 na dupla; área rural, 10,9, contra 4,8 na urbana. Os 6.245 trechos de 10 km com acidente mostram concentração: os 5% com mais mortes somam 25,1% das mortes do país. O trecho com mais mortes no Brasil foi BR-381/SP, km 80 a 90 (Sao Paulo), com 49 mortes em 486 acidentes.",
     "São Paulo: 14.319 acidentes e 680 mortes nas rodovias federais do estado (4,8 a cada 100, 2ª menor taxa entre as 27 UFs). Os 10 trechos de 10 km com mais mortes somam 240 mortes (35,3% do estado), 9 deles na BR-116, e 10 dos 10 tiveram morte nos três anos. O primeiro é BR-381/SP, km 80 a 90 (Sao Paulo): 49 mortes. Atropelamento de pedestre responde por 36% das mortes em SP, e 64% das mortes no estado acontecem entre 18h e 6h.",
-    "Modelo: uma regressão logística com todos os acidentes de 2023 a 2025 compara as condições ao mesmo tempo. Mantidas as outras iguais, a razão de chances de morte é 7,1 na colisão frontal e 9,7 no atropelamento (comparados aos outros tipos), 1,6 à noite (comparada ao dia), 1,5 em pista simples e 2,1 em área rural. A razão de chances compara a chance de haver morte com a de não haver; por isso, 7,1 na colisão frontal não quer dizer uma probabilidade de morte 7,1 vezes maior. Chuva ou garoa: 0,74 (intervalo de 95% de 0,70 a 0,78), ou seja, o acidente na chuva teve chance menor de morte; os dados não dizem o motivo (uma hipótese é que se dirige mais devagar)."
+    "Modelo: uma regressão logística com todos os acidentes de 2023 a 2025 compara as condições ao mesmo tempo. Mantidas as outras iguais, a razão de chances de morte é 7,1 na colisão frontal e 9,7 no atropelamento (comparados aos outros tipos), 1,6 à noite (comparada ao dia), 1,5 em pista simples e 2,1 em área rural. A razão de chances compara a chance de haver morte com a de não haver; por isso, 7,1 na colisão frontal não quer dizer uma probabilidade de morte 7,1 vezes maior. Chuva ou garoa: 0,74 (intervalo de 95% de 0,70 a 0,78), o acidente na chuva teve chance menor de morte, e os dados não dizem o motivo."
   ],
   "recomendacao": [
     "Fiscalização em SP: concentrar patrulha e sinalização nos 10 trechos com mais mortes (começando por BR-381/SP, km 80 a 90, em Sao Paulo), entre 18h e 6h, quando ocorrem 64% das mortes do estado, com foco no pedestre: atropelamento responde por 36% das mortes em SP.",

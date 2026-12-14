@@ -1,0 +1,5 @@
+﻿ano,linhas,id_repetido,data_invalida,fora_do_ano,dia_semana_diferente,hora_invalida,km_vazio,br_vazia,br_zero,numero_invalido,negativos,feridos_nao_soma,pessoas_nao_soma,fatal_sem_morto,morto_sem_fatal,classificacao_vazia
+2023,67766,0,0,0,0,0,0,0,160,0,0,0,3767,0,0,1
+2024,73202,0,0,0,0,0,0,0,189,0,0,0,3887,0,0,1
+2025,72529,0,0,0,0,0,0,0,167,0,0,0,3823,0,1,1
+2026,61212,0,0,0,0,0,0,0,123,0,0,0,3180,0,1,1
