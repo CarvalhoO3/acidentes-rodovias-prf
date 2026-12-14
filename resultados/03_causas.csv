@@ -1,0 +1,738 @@
+﻿escopo,causa,acidentes,acidentes_com_morte,mortos,mortos_por_100
+AC,Ausência de reação do condutor,120,14,15,12.5
+AC,Transitar na contramão,32,9,10,31.25
+AC,Acessar a via sem observar a presença dos outros veículos,87,6,10,11.49
+AC,Reação tardia ou ineficiente do condutor,117,8,8,6.84
+AC,Pista esburacada,32,3,6,18.75
+AC,Condutor deixou de manter distância do veículo da frente,60,2,2,3.33
+AC,Manobra de mudança de faixa,49,1,1,2.04
+AC,Desrespeitar a preferência no cruzamento,38,1,1,2.63
+AL,Velocidade Incompatível,205,33,39,19.02
+AL,Transitar na contramão,87,26,31,35.63
+AL,Acessar a via sem observar a presença dos outros veículos,222,17,18,8.11
+AL,Ingestão de álcool pelo condutor,141,16,17,12.06
+AL,Ausência de reação do condutor,146,14,17,11.64
+AL,Condutor Dormindo,91,13,16,17.58
+AL,Reação tardia ou ineficiente do condutor,144,14,14,9.72
+AL,Ultrapassagem Indevida,51,11,11,21.57
+AL,Animais na Pista,89,11,11,12.36
+AL,Manobra de mudança de faixa,57,7,9,15.79
+AL,Chuva,41,3,3,7.32
+AL,Acumulo de água sobre o pavimento,42,2,3,7.14
+AL,Acesso irregular,37,3,3,8.11
+AL,Demais falhas mecânicas ou elétricas,109,2,2,1.83
+AL,Condutor deixou de manter distância do veículo da frente,98,2,2,2.04
+AL,Conversão proibida,39,0,0,0.0
+AM,Reação tardia ou ineficiente do condutor,67,11,12,17.91
+AM,Ausência de reação do condutor,46,9,10,21.74
+AM,Demais falhas mecânicas ou elétricas,32,1,1,3.13
+AP,Transitar na contramão,40,8,14,35.0
+AP,Ausência de reação do condutor,52,4,4,7.69
+AP,Reação tardia ou ineficiente do condutor,50,3,3,6.0
+AP,Acessar a via sem observar a presença dos outros veículos,76,2,2,2.63
+AP,Condutor deixou de manter distância do veículo da frente,31,1,1,3.23
+BA,Transitar na contramão,598,207,311,52.01
+BA,Ultrapassagem Indevida,570,130,185,32.46
+BA,Velocidade Incompatível,795,119,172,21.64
+BA,Reação tardia ou ineficiente do condutor,1521,136,156,10.26
+BA,Ausência de reação do condutor,1247,132,143,11.47
+BA,Acessar a via sem observar a presença dos outros veículos,1272,107,118,9.28
+BA,Manobra de mudança de faixa,536,74,103,19.22
+BA,Condutor Dormindo,390,50,75,19.23
+BA,Ingestão de álcool pelo condutor,612,50,60,9.8
+BA,Pedestre andava na pista,116,55,56,48.28
+BA,Entrada inopinada do pedestre,111,36,36,32.43
+BA,Animais na Pista,292,24,26,8.9
+BA,Condutor deixou de manter distância do veículo da frente,806,22,24,2.98
+BA,Chuva,148,16,23,15.54
+BA,Curva acentuada,65,13,21,32.31
+BA,Demais falhas mecânicas ou elétricas,634,15,19,3.0
+BA,Pedestre cruzava a pista fora da faixa,74,17,17,22.97
+BA,Conversão proibida,217,14,17,7.83
+BA,Acesso irregular,186,14,16,8.6
+BA,Transitar no Acostamento,86,14,15,17.44
+BA,Mal súbito do condutor,80,12,13,16.25
+BA,Desrespeitar a preferência no cruzamento,202,9,12,5.94
+BA,Trafegar com motocicleta (ou similar) entre as faixas,115,10,11,9.57
+BA,Deficiência do Sistema de Iluminação/Sinalização,53,9,11,20.75
+BA,Avarias e/ou desgaste excessivo no pneu,180,9,11,6.11
+BA,Pedestre - Ingestão de álcool/ substâncias psicoativas,31,8,9,29.03
+BA,Acostamento em desnível,50,5,9,18.0
+BA,Pista Escorregadia,98,7,8,8.16
+BA,Objeto estático sobre o leito carroçável,52,6,6,11.54
+BA,Iluminação deficiente,40,6,6,15.0
+BA,Acumulo de água sobre o pavimento,56,4,6,10.71
+BA,Problema com o freio,70,5,5,7.14
+BA,Pista esburacada,81,5,5,6.17
+BA,Frear bruscamente,73,4,5,6.85
+BA,Demais falhas na via,63,4,4,6.35
+BA,Carga excessiva e/ou mal acondicionada,62,3,4,6.45
+BA,Ausência de sinalização,44,4,4,9.09
+BA,Afundamento ou ondulação no pavimento,36,3,3,8.33
+BA,Retorno proibido,67,1,1,1.49
+BA,Acumulo de areia ou detritos sobre o pavimento,38,0,0,0.0
+BR,Transitar na contramão,7301,2114,2743,37.57
+BR,Ausência de reação do condutor,31465,2070,2290,7.28
+BR,Reação tardia ou ineficiente do condutor,31591,1608,1840,5.82
+BR,Velocidade Incompatível,12676,1134,1381,10.89
+BR,Acessar a via sem observar a presença dos outros veículos,20383,1119,1205,5.91
+BR,Ultrapassagem Indevida,5093,845,1146,22.5
+BR,Pedestre andava na pista,1899,787,796,41.92
+BR,Manobra de mudança de faixa,12144,568,688,5.67
+BR,Entrada inopinada do pedestre,2034,600,611,30.04
+BR,Ingestão de álcool pelo condutor,11139,505,593,5.32
+BR,Condutor Dormindo,6345,458,590,9.3
+BR,Pedestre cruzava a pista fora da faixa,1692,436,447,26.42
+BR,Condutor deixou de manter distância do veículo da frente,13145,248,288,2.19
+BR,Animais na Pista,4103,244,262,6.39
+BR,Mal súbito do condutor,1628,205,235,14.43
+BR,Suicídio (presumido),438,223,230,52.51
+BR,Demais falhas mecânicas ou elétricas,9716,165,198,2.04
+BR,Trafegar com motocicleta (ou similar) entre as faixas,3775,169,176,4.66
+BR,Chuva,3213,141,173,5.38
+BR,Transitar no Acostamento,1257,146,156,12.41
+BR,Conversão proibida,2869,138,155,5.4
+BR,Acesso irregular,2310,123,133,5.76
+BR,Avarias e/ou desgaste excessivo no pneu,3685,84,103,2.8
+BR,Desrespeitar a preferência no cruzamento,3924,82,94,2.4
+BR,Pista Escorregadia,1719,63,87,5.06
+BR,Iluminação deficiente,485,78,82,16.91
+BR,Problema com o freio,828,60,75,9.06
+BR,Deficiência do Sistema de Iluminação/Sinalização,505,69,75,14.85
+BR,Carga excessiva e/ou mal acondicionada,793,27,70,8.83
+BR,Acumulo de água sobre o pavimento,1639,58,70,4.27
+BR,Objeto estático sobre o leito carroçável,1133,57,65,5.74
+BR,Pista esburacada,837,43,60,7.17
+BR,Demais falhas na via,825,36,55,6.67
+BR,Pedestre - Ingestão de álcool/ substâncias psicoativas,323,52,53,16.41
+BR,Curva acentuada,637,42,52,8.16
+BR,Área urbana sem a presença de local apropriado para a travessia de pedestres,233,47,49,21.03
+BR,Retorno proibido,1032,42,48,4.65
+BR,Estacionar ou parar em local proibido,539,39,44,8.16
+BR,Ausência de sinalização,625,37,43,6.88
+BR,Afundamento ou ondulação no pavimento,574,32,34,5.92
+BR,Acostamento em desnível,513,29,34,6.63
+BR,Falta de elemento de contenção que evite a saída do leito carroçável,213,22,25,11.74
+BR,Falta de acostamento,187,23,23,12.3
+BR,Condutor usando celular,437,19,23,5.26
+BR,Ingestão de álcool e/ou substâncias psicoativas pelo pedestre,217,20,21,9.68
+BR,Ingestão de substâncias psicoativas pelo condutor,224,18,21,9.38
+BR,Transtornos Mentais (exceto suicidio),138,19,19,13.77
+BR,Neblina,164,14,19,11.59
+BR,Frear bruscamente,1082,16,18,1.66
+BR,Condutor desrespeitou a iluminação vermelha do semáforo,792,17,18,2.27
+BR,Acumulo de areia ou detritos sobre o pavimento,867,14,16,1.85
+BR,Sinalização mal posicionada,160,11,15,9.38
+BR,Participar de racha,52,13,15,28.85
+BR,Acumulo de óleo sobre o pavimento,664,9,11,1.66
+BR,Ingestão de álcool ou de substâncias psicoativas pelo pedestre,94,10,10,10.64
+BR,Desvio temporário,110,6,7,6.36
+BR,Demais Fenômenos da natureza,251,5,7,2.79
+BR,Declive acentuado,63,6,6,9.52
+BR,Problema na suspensão,140,4,4,2.86
+BR,Modificação proibida,40,4,4,10.0
+BR,Restrição de visibilidade em curvas horizontais,61,3,3,4.92
+BR,Fumaça,103,2,3,2.91
+BR,Deixar de acionar o farol da motocicleta (ou similar),41,3,3,7.32
+BR,Obstrução na via,36,2,2,5.56
+BR,Faixas de trânsito com largura insuficiente,33,1,2,6.06
+BR,Transitar na calçada,32,1,1,3.13
+BR,Obras na pista,76,0,0,0.0
+CE,Transitar na contramão,166,68,75,45.18
+CE,Ausência de reação do condutor,453,51,56,12.36
+CE,Acessar a via sem observar a presença dos outros veículos,501,47,49,9.78
+CE,Reação tardia ou ineficiente do condutor,346,39,44,12.72
+CE,Manobra de mudança de faixa,349,28,32,9.17
+CE,Pedestre andava na pista,39,26,26,66.67
+CE,Ingestão de álcool pelo condutor,211,19,22,10.43
+CE,Entrada inopinada do pedestre,69,21,21,30.43
+CE,Ultrapassagem Indevida,79,15,20,25.32
+CE,Pedestre cruzava a pista fora da faixa,64,15,15,23.44
+CE,Velocidade Incompatível,158,13,14,8.86
+CE,Condutor Dormindo,110,11,13,11.82
+CE,Condutor deixou de manter distância do veículo da frente,495,10,11,2.22
+CE,Desrespeitar a preferência no cruzamento,75,7,8,10.67
+CE,Pista esburacada,74,6,6,8.11
+CE,Transitar no Acostamento,31,4,5,16.13
+CE,Demais falhas mecânicas ou elétricas,171,4,4,2.34
+CE,Animais na Pista,131,4,4,3.05
+CE,Acesso irregular,51,4,4,7.84
+CE,Trafegar com motocicleta (ou similar) entre as faixas,32,3,3,9.38
+CE,Conversão proibida,36,3,3,8.33
+CE,Condutor desrespeitou a iluminação vermelha do semáforo,32,1,1,3.13
+CE,Avarias e/ou desgaste excessivo no pneu,59,1,1,1.69
+DF,Acessar a via sem observar a presença dos outros veículos,295,16,17,5.76
+DF,Ausência de reação do condutor,445,13,14,3.15
+DF,Manobra de mudança de faixa,409,8,10,2.44
+DF,Velocidade Incompatível,150,9,9,6.0
+DF,Reação tardia ou ineficiente do condutor,406,8,8,1.97
+DF,Entrada inopinada do pedestre,34,7,8,23.53
+DF,Condutor deixou de manter distância do veículo da frente,221,5,8,3.62
+DF,Ultrapassagem Indevida,36,6,7,19.44
+DF,Conversão proibida,30,5,7,23.33
+DF,Trafegar com motocicleta (ou similar) entre as faixas,141,4,4,2.84
+DF,Pedestre cruzava a pista fora da faixa,38,4,4,10.53
+DF,Ingestão de álcool pelo condutor,184,3,3,1.63
+DF,Transitar no Acostamento,31,2,2,6.45
+DF,Condutor Dormindo,90,2,2,2.22
+DF,Chuva,67,2,2,2.99
+DF,Demais falhas mecânicas ou elétricas,80,0,0,0.0
+DF,Avarias e/ou desgaste excessivo no pneu,45,0,0,0.0
+ES,Transitar na contramão,302,63,80,26.49
+ES,Reação tardia ou ineficiente do condutor,1015,57,60,5.91
+ES,Velocidade Incompatível,436,41,54,12.39
+ES,Ausência de reação do condutor,932,43,53,5.69
+ES,Acessar a via sem observar a presença dos outros veículos,822,43,44,5.35
+ES,Ultrapassagem Indevida,175,26,35,20.0
+ES,Entrada inopinada do pedestre,96,20,21,21.88
+ES,Condutor Dormindo,187,11,20,10.7
+ES,Ingestão de álcool pelo condutor,266,17,19,7.14
+ES,Pedestre andava na pista,58,14,15,25.86
+ES,Trafegar com motocicleta (ou similar) entre as faixas,100,7,8,8.0
+ES,Manobra de mudança de faixa,436,7,8,1.83
+ES,Mal súbito do condutor,63,7,7,11.11
+ES,Pedestre cruzava a pista fora da faixa,81,6,6,7.41
+ES,Avarias e/ou desgaste excessivo no pneu,143,5,6,4.2
+ES,Acesso irregular,87,6,6,6.9
+ES,Condutor deixou de manter distância do veículo da frente,553,5,5,0.9
+ES,Transitar no Acostamento,42,4,4,9.52
+ES,Conversão proibida,139,4,4,2.88
+ES,Chuva,87,4,4,4.6
+ES,Animais na Pista,88,4,4,4.55
+ES,Desrespeitar a preferência no cruzamento,162,3,3,1.85
+ES,Demais falhas mecânicas ou elétricas,277,2,3,1.08
+ES,Condutor desrespeitou a iluminação vermelha do semáforo,193,3,3,1.55
+ES,Acumulo de água sobre o pavimento,37,2,3,8.11
+ES,Retorno proibido,35,1,1,2.86
+ES,Pista Escorregadia,43,1,1,2.33
+ES,Carga excessiva e/ou mal acondicionada,31,1,1,3.23
+ES,Acumulo de areia ou detritos sobre o pavimento,45,1,1,2.22
+ES,Frear bruscamente,39,0,0,0.0
+GO,Ausência de reação do condutor,1336,118,140,10.48
+GO,Transitar na contramão,215,74,115,53.49
+GO,Velocidade Incompatível,606,68,81,13.37
+GO,Ultrapassagem Indevida,206,53,77,37.38
+GO,Reação tardia ou ineficiente do condutor,1404,65,68,4.84
+GO,Condutor Dormindo,544,55,67,12.32
+GO,Acessar a via sem observar a presença dos outros veículos,788,46,52,6.6
+GO,Ingestão de álcool pelo condutor,798,28,40,5.01
+GO,Entrada inopinada do pedestre,113,34,34,30.09
+GO,Pedestre andava na pista,62,28,28,45.16
+GO,Manobra de mudança de faixa,461,23,27,5.86
+GO,Pedestre cruzava a pista fora da faixa,85,23,24,28.24
+GO,Condutor deixou de manter distância do veículo da frente,569,11,12,2.11
+GO,Chuva,148,11,12,8.11
+GO,Avarias e/ou desgaste excessivo no pneu,218,8,9,4.13
+GO,Animais na Pista,219,5,8,3.65
+GO,Transitar no Acostamento,40,6,7,17.5
+GO,Deficiência do Sistema de Iluminação/Sinalização,35,6,7,20.0
+GO,Demais falhas mecânicas ou elétricas,456,4,6,1.32
+GO,Conversão proibida,65,4,5,7.69
+GO,Acumulo de água sobre o pavimento,129,4,5,3.88
+GO,Objeto estático sobre o leito carroçável,73,3,4,5.48
+GO,Estacionar ou parar em local proibido,37,4,4,10.81
+GO,Acesso irregular,100,4,4,4.0
+GO,Mal súbito do condutor,70,3,3,4.29
+GO,Trafegar com motocicleta (ou similar) entre as faixas,78,2,2,2.56
+GO,Retorno proibido,30,2,2,6.67
+GO,Problema com o freio,40,2,2,5.0
+GO,Frear bruscamente,43,2,2,4.65
+GO,Pista Escorregadia,52,1,1,1.92
+GO,Desrespeitar a preferência no cruzamento,116,1,1,0.86
+GO,Demais falhas na via,35,1,1,2.86
+GO,Carga excessiva e/ou mal acondicionada,32,1,1,3.13
+GO,Ausência de sinalização,37,1,1,2.7
+GO,Acumulo de areia ou detritos sobre o pavimento,30,0,0,0.0
+MA,Transitar na contramão,299,136,178,59.53
+MA,Ausência de reação do condutor,409,96,104,25.43
+MA,Reação tardia ou ineficiente do condutor,465,64,73,15.7
+MA,Acessar a via sem observar a presença dos outros veículos,478,64,68,14.23
+MA,Manobra de mudança de faixa,230,61,66,28.7
+MA,Ultrapassagem Indevida,169,39,55,32.54
+MA,Ingestão de álcool pelo condutor,195,30,35,17.95
+MA,Velocidade Incompatível,79,16,23,29.11
+MA,Pedestre andava na pista,37,22,22,59.46
+MA,Condutor deixou de manter distância do veículo da frente,182,16,18,9.89
+MA,Condutor Dormindo,99,17,18,18.18
+MA,Entrada inopinada do pedestre,42,17,17,40.48
+MA,Pista esburacada,46,9,12,26.09
+MA,Conversão proibida,64,9,12,18.75
+MA,Animais na Pista,80,11,12,15.0
+MA,Transitar no Acostamento,37,9,10,27.03
+MA,Demais falhas mecânicas ou elétricas,121,7,9,7.44
+MA,Acesso irregular,51,7,7,13.73
+MA,Desrespeitar a preferência no cruzamento,55,3,3,5.45
+MG,Velocidade Incompatível,3416,260,318,9.31
+MG,Transitar na contramão,870,233,298,34.25
+MG,Ausência de reação do condutor,4604,269,297,6.45
+MG,Reação tardia ou ineficiente do condutor,3451,171,209,6.06
+MG,Acessar a via sem observar a presença dos outros veículos,1963,115,127,6.47
+MG,Ultrapassagem Indevida,585,92,121,20.68
+MG,Condutor Dormindo,1270,89,121,9.53
+MG,Pedestre andava na pista,303,108,109,35.97
+MG,Entrada inopinada do pedestre,198,55,57,28.79
+MG,Ingestão de álcool pelo condutor,1030,43,51,4.95
+MG,Pedestre cruzava a pista fora da faixa,197,50,50,25.38
+MG,Manobra de mudança de faixa,1158,40,50,4.32
+MG,Demais falhas mecânicas ou elétricas,1578,34,43,2.72
+MG,Carga excessiva e/ou mal acondicionada,147,3,40,27.21
+MG,Conversão proibida,380,31,35,9.21
+MG,Suicídio (presumido),62,30,32,51.61
+MG,Pista Escorregadia,289,14,26,9.0
+MG,Condutor deixou de manter distância do veículo da frente,1253,20,26,2.08
+MG,Mal súbito do condutor,243,21,25,10.29
+MG,Chuva,647,20,25,3.86
+MG,Transitar no Acostamento,206,22,24,11.65
+MG,Trafegar com motocicleta (ou similar) entre as faixas,322,20,22,6.83
+MG,Problema com o freio,125,10,17,13.6
+MG,Animais na Pista,476,17,17,3.57
+MG,Avarias e/ou desgaste excessivo no pneu,439,8,13,2.96
+MG,Acesso irregular,237,10,11,4.64
+MG,Retorno proibido,153,9,9,5.88
+MG,Objeto estático sobre o leito carroçável,175,7,8,4.57
+MG,Demais falhas na via,111,5,8,7.21
+MG,Pedestre - Ingestão de álcool/ substâncias psicoativas,39,7,7,17.95
+MG,Curva acentuada,138,7,7,5.07
+MG,Afundamento ou ondulação no pavimento,115,6,6,5.22
+MG,Acumulo de água sobre o pavimento,207,5,6,2.9
+MG,Desrespeitar a preferência no cruzamento,381,4,5,1.31
+MG,Condutor usando celular,70,3,5,7.14
+MG,Ausência de sinalização,61,5,5,8.2
+MG,Ingestão de substâncias psicoativas pelo condutor,37,3,4,10.81
+MG,Demais Fenômenos da natureza,39,1,3,7.69
+MG,Pista esburacada,123,2,2,1.63
+MG,Estacionar ou parar em local proibido,72,2,2,2.78
+MG,Deficiência do Sistema de Iluminação/Sinalização,36,2,2,5.56
+MG,Acumulo de areia ou detritos sobre o pavimento,87,2,2,2.3
+MG,Acostamento em desnível,31,2,2,6.45
+MG,Frear bruscamente,94,1,1,1.06
+MG,Acumulo de óleo sobre o pavimento,109,1,1,0.92
+MS,Ausência de reação do condutor,1135,69,77,6.78
+MS,Reação tardia ou ineficiente do condutor,774,63,76,9.82
+MS,Transitar na contramão,186,46,61,32.8
+MS,Ultrapassagem Indevida,127,33,51,40.16
+MS,Acessar a via sem observar a presença dos outros veículos,597,35,36,6.03
+MS,Condutor Dormindo,199,22,33,16.58
+MS,Velocidade Incompatível,135,21,23,17.04
+MS,Pedestre andava na pista,61,23,23,37.7
+MS,Manobra de mudança de faixa,147,16,20,13.61
+MS,Ingestão de álcool pelo condutor,326,15,20,6.13
+MS,Animais na Pista,213,13,15,7.04
+MS,Entrada inopinada do pedestre,39,8,8,20.51
+MS,Demais falhas mecânicas ou elétricas,324,7,7,2.16
+MS,Desrespeitar a preferência no cruzamento,84,3,6,7.14
+MS,Avarias e/ou desgaste excessivo no pneu,107,3,6,5.61
+MS,Transitar no Acostamento,32,4,4,12.5
+MS,Acesso irregular,46,4,4,8.7
+MS,Conversão proibida,52,3,3,5.77
+MS,Condutor deixou de manter distância do veículo da frente,118,3,3,2.54
+MS,Chuva,31,1,2,6.45
+MS,Objeto estático sobre o leito carroçável,33,1,1,3.03
+MT,Transitar na contramão,255,95,131,51.37
+MT,Reação tardia ou ineficiente do condutor,1348,94,114,8.46
+MT,Ultrapassagem Indevida,345,68,93,26.96
+MT,Ausência de reação do condutor,1106,67,86,7.78
+MT,Acessar a via sem observar a presença dos outros veículos,752,53,55,7.31
+MT,Manobra de mudança de faixa,256,31,33,12.89
+MT,Velocidade Incompatível,228,25,28,12.28
+MT,Mal súbito do condutor,57,11,27,47.37
+MT,Ingestão de álcool pelo condutor,443,16,19,4.29
+MT,Chuva,140,12,18,12.86
+MT,Pedestre andava na pista,33,17,17,51.52
+MT,Entrada inopinada do pedestre,33,13,13,39.39
+MT,Demais falhas mecânicas ou elétricas,397,8,12,3.02
+MT,Animais na Pista,195,11,12,6.15
+MT,Condutor deixou de manter distância do veículo da frente,349,8,10,2.87
+MT,Condutor Dormindo,219,9,9,4.11
+MT,Problema com o freio,56,6,7,12.5
+MT,Carga excessiva e/ou mal acondicionada,38,5,7,18.42
+MT,Acesso irregular,118,7,7,5.93
+MT,Acumulo de água sobre o pavimento,110,6,6,5.45
+MT,Acostamento em desnível,96,6,6,6.25
+MT,Conversão proibida,105,3,5,4.76
+MT,Pista Escorregadia,52,2,4,7.69
+MT,Avarias e/ou desgaste excessivo no pneu,102,3,3,2.94
+MT,Retorno proibido,40,1,1,2.5
+MT,Objeto estático sobre o leito carroçável,30,1,1,3.33
+MT,Frear bruscamente,38,1,1,2.63
+MT,Desrespeitar a preferência no cruzamento,83,0,0,0.0
+PA,Transitar na contramão,235,106,125,53.19
+PA,Ausência de reação do condutor,536,115,125,23.32
+PA,Reação tardia ou ineficiente do condutor,490,76,86,17.55
+PA,Manobra de mudança de faixa,176,43,54,30.68
+PA,Ultrapassagem Indevida,122,36,47,38.52
+PA,Acessar a via sem observar a presença dos outros veículos,330,36,39,11.82
+PA,Entrada inopinada do pedestre,32,17,17,53.13
+PA,Velocidade Incompatível,70,15,16,22.86
+PA,Animais na Pista,71,13,14,19.72
+PA,Ingestão de álcool pelo condutor,153,12,13,8.5
+PA,Condutor Dormindo,40,3,10,25.0
+PA,Demais falhas mecânicas ou elétricas,117,5,8,6.84
+PA,Condutor deixou de manter distância do veículo da frente,109,7,8,7.34
+PA,Conversão proibida,48,6,6,12.5
+PA,Avarias e/ou desgaste excessivo no pneu,38,3,3,7.89
+PA,Pista esburacada,33,1,1,3.03
+PB,Ausência de reação do condutor,934,52,54,5.78
+PB,Transitar na contramão,157,42,50,31.85
+PB,Reação tardia ou ineficiente do condutor,710,33,37,5.21
+PB,Acessar a via sem observar a presença dos outros veículos,494,26,29,5.87
+PB,Pedestre andava na pista,57,24,24,42.11
+PB,Ingestão de álcool pelo condutor,322,24,24,7.45
+PB,Velocidade Incompatível,206,19,21,10.19
+PB,Ultrapassagem Indevida,75,13,18,24.0
+PB,Manobra de mudança de faixa,299,11,18,6.02
+PB,Animais na Pista,195,17,18,9.23
+PB,Pedestre cruzava a pista fora da faixa,54,15,15,27.78
+PB,Condutor deixou de manter distância do veículo da frente,450,9,13,2.89
+PB,Condutor Dormindo,197,13,13,6.6
+PB,Entrada inopinada do pedestre,39,12,12,30.77
+PB,Transitar no Acostamento,30,7,7,23.33
+PB,Acesso irregular,56,6,6,10.71
+PB,Trafegar com motocicleta (ou similar) entre as faixas,106,5,5,4.72
+PB,Pista Escorregadia,50,2,4,8.0
+PB,Mal súbito do condutor,33,4,4,12.12
+PB,Desrespeitar a preferência no cruzamento,53,3,3,5.66
+PB,Acostamento em desnível,44,2,2,4.55
+PB,Demais falhas na via,34,1,1,2.94
+PB,Conversão proibida,68,1,1,1.47
+PB,Chuva,51,1,1,1.96
+PB,Acumulo de água sobre o pavimento,56,1,1,1.79
+PB,Demais falhas mecânicas ou elétricas,229,0,0,0.0
+PB,Avarias e/ou desgaste excessivo no pneu,109,0,0,0.0
+PB,Acumulo de areia ou detritos sobre o pavimento,63,0,0,0.0
+PE,Transitar na contramão,418,134,164,39.23
+PE,Ausência de reação do condutor,1263,109,114,9.03
+PE,Reação tardia ou ineficiente do condutor,1117,85,92,8.24
+PE,Acessar a via sem observar a presença dos outros veículos,981,63,64,6.52
+PE,Pedestre andava na pista,104,54,56,53.85
+PE,Velocidade Incompatível,267,34,53,19.85
+PE,Entrada inopinada do pedestre,161,47,48,29.81
+PE,Pedestre cruzava a pista fora da faixa,127,34,36,28.35
+PE,Ultrapassagem Indevida,215,31,35,16.28
+PE,Manobra de mudança de faixa,775,34,35,4.52
+PE,Animais na Pista,332,32,34,10.24
+PE,Ingestão de álcool pelo condutor,415,25,29,6.99
+PE,Trafegar com motocicleta (ou similar) entre as faixas,171,21,21,12.28
+PE,Condutor deixou de manter distância do veículo da frente,803,15,21,2.62
+PE,Condutor Dormindo,204,17,20,9.8
+PE,Transitar no Acostamento,91,14,14,15.38
+PE,Avarias e/ou desgaste excessivo no pneu,119,10,11,9.24
+PE,Mal súbito do condutor,44,8,9,20.45
+PE,Retorno proibido,43,7,7,16.28
+PE,Iluminação deficiente,31,6,6,19.35
+PE,Acesso irregular,151,5,6,3.97
+PE,Objeto estático sobre o leito carroçável,31,5,5,16.13
+PE,Conversão proibida,85,4,4,4.71
+PE,Chuva,69,4,4,5.8
+PE,Ausência de sinalização,42,2,3,7.14
+PE,Desrespeitar a preferência no cruzamento,71,2,2,2.82
+PE,Pista Escorregadia,39,1,1,2.56
+PE,Demais falhas na via,47,1,1,2.13
+PE,Demais falhas mecânicas ou elétricas,388,1,1,0.26
+PE,Condutor desrespeitou a iluminação vermelha do semáforo,42,1,1,2.38
+PE,Carga excessiva e/ou mal acondicionada,37,1,1,2.7
+PE,Acumulo de água sobre o pavimento,71,1,1,1.41
+PE,Frear bruscamente,57,0,0,0.0
+PE,Acumulo de areia ou detritos sobre o pavimento,54,0,0,0.0
+PE,Acostamento em desnível,34,0,0,0.0
+PI,Ausência de reação do condutor,806,98,109,13.52
+PI,Transitar na contramão,254,86,102,40.16
+PI,Acessar a via sem observar a presença dos outros veículos,578,43,44,7.61
+PI,Reação tardia ou ineficiente do condutor,438,22,29,6.62
+PI,Pedestre andava na pista,50,26,26,52.0
+PI,Manobra de mudança de faixa,263,17,21,7.98
+PI,Animais na Pista,188,20,20,10.64
+PI,Entrada inopinada do pedestre,64,17,19,29.69
+PI,Ingestão de álcool pelo condutor,220,17,17,7.73
+PI,Ultrapassagem Indevida,95,12,13,13.68
+PI,Condutor deixou de manter distância do veículo da frente,276,12,12,4.35
+PI,Velocidade Incompatível,63,8,8,12.7
+PI,Condutor Dormindo,71,7,8,11.27
+PI,Transitar no Acostamento,38,4,4,10.53
+PI,Conversão proibida,69,4,4,5.8
+PI,Avarias e/ou desgaste excessivo no pneu,48,2,3,6.25
+PI,Desrespeitar a preferência no cruzamento,115,2,2,1.74
+PI,Demais falhas mecânicas ou elétricas,129,2,2,1.55
+PI,Condutor desrespeitou a iluminação vermelha do semáforo,62,2,2,3.23
+PI,Acesso irregular,61,2,2,3.28
+PI,Retorno proibido,31,0,0,0.0
+PR,Transitar na contramão,666,205,264,39.64
+PR,Reação tardia ou ineficiente do condutor,3844,186,219,5.7
+PR,Ausência de reação do condutor,3135,172,197,6.28
+PR,Velocidade Incompatível,1881,154,165,8.77
+PR,Acessar a via sem observar a presença dos outros veículos,1934,104,120,6.2
+PR,Ultrapassagem Indevida,498,80,114,22.89
+PR,Pedestre andava na pista,182,77,77,42.31
+PR,Pedestre cruzava a pista fora da faixa,216,65,66,30.56
+PR,Ingestão de álcool pelo condutor,1328,53,64,4.82
+PR,Entrada inopinada do pedestre,189,55,58,30.69
+PR,Condutor Dormindo,528,35,41,7.77
+PR,Manobra de mudança de faixa,1204,26,33,2.74
+PR,Trafegar com motocicleta (ou similar) entre as faixas,453,30,31,6.84
+PR,Mal súbito do condutor,205,26,27,13.17
+PR,Demais falhas mecânicas ou elétricas,902,21,26,2.88
+PR,Suicídio (presumido),49,24,24,48.98
+PR,Condutor deixou de manter distância do veículo da frente,1257,20,23,1.83
+PR,Chuva,503,20,23,4.57
+PR,Problema com o freio,119,14,17,14.29
+PR,Desrespeitar a preferência no cruzamento,536,15,17,3.17
+PR,Avarias e/ou desgaste excessivo no pneu,358,15,17,4.75
+PR,Conversão proibida,207,11,12,5.8
+PR,Transitar no Acostamento,89,8,10,11.24
+PR,Neblina,36,5,10,27.78
+PR,Acumulo de água sobre o pavimento,159,9,10,6.29
+PR,Retorno proibido,102,7,8,7.84
+PR,Objeto estático sobre o leito carroçável,102,5,8,7.84
+PR,Iluminação deficiente,43,7,7,16.28
+PR,Acesso irregular,195,7,7,3.59
+PR,Pista esburacada,54,3,6,11.11
+PR,Condutor desrespeitou a iluminação vermelha do semáforo,142,5,6,4.23
+PR,Ausência de sinalização,59,5,6,10.17
+PR,Pedestre - Ingestão de álcool/ substâncias psicoativas,32,5,5,15.63
+PR,Pista Escorregadia,156,4,4,2.56
+PR,Carga excessiva e/ou mal acondicionada,67,4,4,5.97
+PR,Animais na Pista,167,4,4,2.4
+PR,Afundamento ou ondulação no pavimento,61,3,3,4.92
+PR,Estacionar ou parar em local proibido,50,2,2,4.0
+PR,Acumulo de areia ou detritos sobre o pavimento,60,2,2,3.33
+PR,Frear bruscamente,106,1,1,0.94
+PR,Condutor usando celular,54,1,1,1.85
+PR,Demais falhas na via,46,0,0,0.0
+PR,Curva acentuada,58,0,0,0.0
+PR,Acumulo de óleo sobre o pavimento,43,0,0,0.0
+RJ,Ausência de reação do condutor,2998,136,144,4.8
+RJ,Reação tardia ou ineficiente do condutor,2936,93,108,3.68
+RJ,Velocidade Incompatível,925,65,71,7.68
+RJ,Acessar a via sem observar a presença dos outros veículos,1361,69,71,5.22
+RJ,Transitar na contramão,383,60,68,17.75
+RJ,Pedestre cruzava a pista fora da faixa,215,55,55,25.58
+RJ,Entrada inopinada do pedestre,184,54,55,29.89
+RJ,Pedestre andava na pista,171,53,54,31.58
+RJ,Ultrapassagem Indevida,375,32,40,10.67
+RJ,Condutor Dormindo,555,23,31,5.59
+RJ,Condutor deixou de manter distância do veículo da frente,1212,19,22,1.82
+RJ,Trafegar com motocicleta (ou similar) entre as faixas,511,20,21,4.11
+RJ,Suicídio (presumido),42,21,21,50.0
+RJ,Manobra de mudança de faixa,1047,17,21,2.01
+RJ,Iluminação deficiente,99,17,18,18.18
+RJ,Acesso irregular,237,17,18,7.59
+RJ,Ingestão de álcool pelo condutor,452,16,17,3.76
+RJ,Animais na Pista,285,16,16,5.61
+RJ,Demais falhas mecânicas ou elétricas,1069,13,14,1.31
+RJ,Transitar no Acostamento,156,12,13,8.33
+RJ,Mal súbito do condutor,187,13,13,6.95
+RJ,Chuva,399,10,13,3.26
+RJ,Conversão proibida,330,9,9,2.73
+RJ,Pista Escorregadia,271,7,8,2.95
+RJ,Problema com o freio,76,4,7,9.21
+RJ,Deficiência do Sistema de Iluminação/Sinalização,38,4,4,10.53
+RJ,Acumulo de água sobre o pavimento,124,4,4,3.23
+RJ,Objeto estático sobre o leito carroçável,90,3,3,3.33
+RJ,Estacionar ou parar em local proibido,35,3,3,8.57
+RJ,Curva acentuada,91,3,3,3.3
+RJ,Avarias e/ou desgaste excessivo no pneu,442,3,3,0.68
+RJ,Ausência de sinalização,46,2,2,4.35
+RJ,Retorno proibido,119,1,1,0.84
+RJ,Demais Fenômenos da natureza,30,1,1,3.33
+RJ,Carga excessiva e/ou mal acondicionada,57,1,1,1.75
+RJ,Acumulo de óleo sobre o pavimento,101,1,1,0.99
+RJ,Acumulo de areia ou detritos sobre o pavimento,82,1,1,1.22
+RJ,Frear bruscamente,139,0,0,0.0
+RJ,Desrespeitar a preferência no cruzamento,112,0,0,0.0
+RJ,Demais falhas na via,70,0,0,0.0
+RJ,Condutor usando celular,37,0,0,0.0
+RN,Transitar na contramão,151,41,48,31.79
+RN,Ausência de reação do condutor,524,37,40,7.63
+RN,Acessar a via sem observar a presença dos outros veículos,593,31,32,5.4
+RN,Reação tardia ou ineficiente do condutor,448,26,27,6.03
+RN,Ingestão de álcool pelo condutor,286,18,22,7.69
+RN,Pedestre andava na pista,48,16,17,35.42
+RN,Ultrapassagem Indevida,88,11,16,18.18
+RN,Velocidade Incompatível,113,10,15,13.27
+RN,Manobra de mudança de faixa,390,11,12,3.08
+RN,Animais na Pista,220,12,12,5.45
+RN,Condutor Dormindo,102,10,10,9.8
+RN,Entrada inopinada do pedestre,54,9,9,16.67
+RN,Pedestre cruzava a pista fora da faixa,66,8,8,12.12
+RN,Condutor deixou de manter distância do veículo da frente,523,6,6,1.15
+RN,Pista esburacada,33,4,5,15.15
+RN,Mal súbito do condutor,39,5,5,12.82
+RN,Transitar no Acostamento,30,4,4,13.33
+RN,Desrespeitar a preferência no cruzamento,51,4,4,7.84
+RN,Demais falhas mecânicas ou elétricas,185,3,3,1.62
+RN,Conversão proibida,92,2,2,2.17
+RN,Acumulo de água sobre o pavimento,35,2,2,5.71
+RN,Acesso irregular,57,1,1,1.75
+RN,Trafegar com motocicleta (ou similar) entre as faixas,30,0,0,0.0
+RN,Chuva,32,0,0,0.0
+RN,Avarias e/ou desgaste excessivo no pneu,78,0,0,0.0
+RO,Transitar na contramão,155,47,67,43.23
+RO,Ausência de reação do condutor,532,38,41,7.71
+RO,Ultrapassagem Indevida,183,25,32,17.49
+RO,Reação tardia ou ineficiente do condutor,621,29,32,5.15
+RO,Manobra de mudança de faixa,245,20,25,10.2
+RO,Acessar a via sem observar a presença dos outros veículos,623,17,19,3.05
+RO,Entrada inopinada do pedestre,37,9,9,24.32
+RO,Condutor deixou de manter distância do veículo da frente,299,8,9,3.01
+RO,Velocidade Incompatível,104,6,6,5.77
+RO,Ingestão de álcool pelo condutor,202,3,4,1.98
+RO,Demais falhas mecânicas ou elétricas,135,3,4,2.96
+RO,Condutor Dormindo,58,4,4,6.9
+RO,Pista esburacada,42,2,3,7.14
+RO,Conversão proibida,73,3,3,4.11
+RO,Animais na Pista,98,3,3,3.06
+RO,Acesso irregular,65,3,3,4.62
+RO,Avarias e/ou desgaste excessivo no pneu,42,2,2,4.76
+RO,Desrespeitar a preferência no cruzamento,206,1,1,0.49
+RO,Condutor desrespeitou a iluminação vermelha do semáforo,93,1,1,1.08
+RO,Frear bruscamente,30,0,0,0.0
+RR,Ingestão de álcool pelo condutor,37,7,8,21.62
+RR,Ausência de reação do condutor,43,7,8,18.6
+RR,Reação tardia ou ineficiente do condutor,33,7,7,21.21
+RS,Transitar na contramão,604,136,184,30.46
+RS,Ausência de reação do condutor,2262,121,131,5.79
+RS,Reação tardia ou ineficiente do condutor,2177,80,91,4.18
+RS,Velocidade Incompatível,668,64,81,12.13
+RS,Ultrapassagem Indevida,267,44,60,22.47
+RS,Pedestre andava na pista,118,55,57,48.31
+RS,Acessar a via sem observar a presença dos outros veículos,1928,52,55,2.85
+RS,Entrada inopinada do pedestre,120,42,42,35.0
+RS,Manobra de mudança de faixa,818,34,39,4.77
+RS,Condutor Dormindo,423,31,36,8.51
+RS,Pedestre cruzava a pista fora da faixa,94,25,27,28.72
+RS,Ingestão de álcool pelo condutor,1034,19,22,2.13
+RS,Condutor deixou de manter distância do veículo da frente,735,10,12,1.63
+RS,Animais na Pista,293,9,12,4.1
+RS,Mal súbito do condutor,91,8,8,8.79
+RS,Demais falhas mecânicas ou elétricas,630,8,8,1.27
+RS,Conversão proibida,218,8,8,3.67
+RS,Acumulo de água sobre o pavimento,175,5,8,4.57
+RS,Retorno proibido,87,3,7,8.05
+RS,Transitar no Acostamento,48,5,6,12.5
+RS,Problema com o freio,43,6,6,13.95
+RS,Desrespeitar a preferência no cruzamento,537,6,6,1.12
+RS,Chuva,145,5,6,4.14
+RS,Trafegar com motocicleta (ou similar) entre as faixas,134,3,3,2.24
+RS,Demais falhas na via,50,3,3,6.0
+RS,Afundamento ou ondulação no pavimento,55,3,3,5.45
+RS,Acumulo de areia ou detritos sobre o pavimento,66,1,3,4.55
+RS,Acostamento em desnível,38,3,3,7.89
+RS,Pista Escorregadia,79,2,2,2.53
+RS,Objeto estático sobre o leito carroçável,66,2,2,3.03
+RS,Condutor usando celular,39,2,2,5.13
+RS,Acesso irregular,134,2,2,1.49
+RS,Avarias e/ou desgaste excessivo no pneu,233,1,1,0.43
+RS,Ausência de sinalização,43,1,1,2.33
+RS,Pista esburacada,31,0,0,0.0
+RS,Frear bruscamente,70,0,0,0.0
+RS,Estacionar ou parar em local proibido,33,0,0,0.0
+RS,Condutor desrespeitou a iluminação vermelha do semáforo,72,0,0,0.0
+RS,Carga excessiva e/ou mal acondicionada,41,0,0,0.0
+RS,Acumulo de óleo sobre o pavimento,43,0,0,0.0
+SC,Transitar na contramão,859,174,227,26.43
+SC,Reação tardia ou ineficiente do condutor,3725,119,138,3.7
+SC,Ausência de reação do condutor,3234,127,136,4.21
+SC,Velocidade Incompatível,1442,101,121,8.39
+SC,Acessar a via sem observar a presença dos outros veículos,2646,58,65,2.46
+SC,Pedestre andava na pista,160,61,61,38.13
+SC,Ultrapassagem Indevida,528,47,57,10.8
+SC,Pedestre cruzava a pista fora da faixa,147,51,55,37.41
+SC,Ingestão de álcool pelo condutor,1657,37,43,2.6
+SC,Suicídio (presumido),67,31,31,46.27
+SC,Entrada inopinada do pedestre,130,30,30,23.08
+SC,Manobra de mudança de faixa,1562,24,27,1.73
+SC,Mal súbito do condutor,189,23,25,13.23
+SC,Condutor deixou de manter distância do veículo da frente,1723,24,25,1.45
+SC,Trafegar com motocicleta (ou similar) entre as faixas,815,20,21,2.58
+SC,Condutor Dormindo,504,14,18,3.57
+SC,Desrespeitar a preferência no cruzamento,830,11,13,1.57
+SC,Demais falhas mecânicas ou elétricas,839,13,13,1.55
+SC,Chuva,293,13,13,4.44
+SC,Pista Escorregadia,209,8,10,4.78
+SC,Conversão proibida,369,8,8,2.17
+SC,Acesso irregular,258,5,8,3.1
+SC,Transitar no Acostamento,93,6,6,6.45
+SC,Acumulo de óleo sobre o pavimento,77,4,6,7.79
+SC,Avarias e/ou desgaste excessivo no pneu,401,3,5,1.25
+SC,Animais na Pista,157,3,4,2.55
+SC,Objeto estático sobre o leito carroçável,125,3,3,2.4
+SC,Demais falhas na via,72,3,3,4.17
+SC,Ausência de sinalização,57,2,3,5.26
+SC,Acumulo de água sobre o pavimento,173,2,3,1.73
+SC,Ingestão de substâncias psicoativas pelo condutor,46,2,2,4.35
+SC,Frear bruscamente,116,1,2,1.72
+SC,Estacionar ou parar em local proibido,50,2,2,4.0
+SC,Condutor usando celular,68,2,2,2.94
+SC,Retorno proibido,117,1,1,0.85
+SC,Problema com o freio,51,1,1,1.96
+SC,Ingestão de álcool e/ou substâncias psicoativas pelo pedestre,34,1,1,2.94
+SC,Carga excessiva e/ou mal acondicionada,55,1,1,1.82
+SC,Pista esburacada,35,0,0,0.0
+SC,Acumulo de areia ou detritos sobre o pavimento,84,0,0,0.0
+SE,Velocidade Incompatível,94,17,18,19.15
+SE,Acessar a via sem observar a presença dos outros veículos,163,15,15,9.2
+SE,Transitar na contramão,43,10,11,25.58
+SE,Entrada inopinada do pedestre,31,9,9,29.03
+SE,Reação tardia ou ineficiente do condutor,167,7,7,4.19
+SE,Manobra de mudança de faixa,88,5,6,6.82
+SE,Ingestão de álcool pelo condutor,138,4,6,4.35
+SE,Ausência de reação do condutor,179,6,6,3.35
+SE,Desrespeitar a preferência no cruzamento,48,3,3,6.25
+SE,Demais falhas mecânicas ou elétricas,67,3,3,4.48
+SE,Chuva,37,2,2,5.41
+SE,Animais na Pista,65,2,2,3.08
+SE,Condutor Dormindo,50,1,1,2.0
+SE,Condutor deixou de manter distância do veículo da frente,144,0,0,0.0
+SE,Avarias e/ou desgaste excessivo no pneu,35,0,0,0.0
+SP,Ausência de reação do condutor,2653,110,120,4.52
+SP,Reação tardia ou ineficiente do condutor,3454,94,101,2.92
+SP,Entrada inopinada do pedestre,212,79,79,37.26
+SP,Pedestre andava na pista,158,65,65,41.14
+SP,Pedestre cruzava a pista fora da faixa,104,44,45,43.27
+SP,Acessar a via sem observar a presença dos outros veículos,613,32,34,5.55
+SP,Transitar na contramão,122,19,22,18.03
+SP,Mal súbito do condutor,123,20,22,17.89
+SP,Manobra de mudança de faixa,1044,19,20,1.92
+SP,Ingestão de álcool pelo condutor,489,15,18,3.68
+SP,Velocidade Incompatível,521,14,17,3.26
+SP,Suicídio (presumido),33,15,16,48.48
+SP,Condutor Dormindo,298,12,15,5.03
+SP,Trafegar com motocicleta (ou similar) entre as faixas,694,14,14,2.02
+SP,Ultrapassagem Indevida,141,10,13,9.22
+SP,Condutor deixou de manter distância do veículo da frente,763,8,10,1.31
+SP,Acesso irregular,69,9,10,14.49
+SP,Chuva,239,7,7,2.93
+SP,Estacionar ou parar em local proibido,42,5,6,14.29
+SP,Demais falhas mecânicas ou elétricas,694,5,6,0.86
+SP,Curva acentuada,32,4,5,15.63
+SP,Animais na Pista,119,4,4,3.36
+SP,Transitar no Acostamento,56,3,3,5.36
+SP,Conversão proibida,104,2,3,2.88
+SP,Frear bruscamente,101,2,2,1.98
+SP,Demais falhas na via,42,2,2,4.76
+SP,Avarias e/ou desgaste excessivo no pneu,369,2,2,0.54
+SP,Problema com o freio,49,1,1,2.04
+SP,Objeto estático sobre o leito carroçável,150,1,1,0.67
+SP,Desrespeitar a preferência no cruzamento,58,1,1,1.72
+SP,Acumulo de óleo sobre o pavimento,71,1,1,1.41
+SP,Pista esburacada,31,0,0,0.0
+SP,Pista Escorregadia,158,0,0,0.0
+SP,Carga excessiva e/ou mal acondicionada,47,0,0,0.0
+SP,Ausência de sinalização,34,0,0,0.0
+SP,Afundamento ou ondulação no pavimento,39,0,0,0.0
+SP,Acumulo de água sobre o pavimento,75,0,0,0.0
+SP,Acumulo de areia ou detritos sobre o pavimento,72,0,0,0.0
+TO,Transitar na contramão,149,66,81,54.36
+TO,Ausência de reação do condutor,335,43,49,14.63
+TO,Ultrapassagem Indevida,90,17,22,24.44
+TO,Reação tardia ou ineficiente do condutor,323,18,21,6.5
+TO,Ingestão de álcool pelo condutor,135,14,16,11.85
+TO,Acessar a via sem observar a presença dos outros veículos,237,15,15,6.33
+TO,Velocidade Incompatível,56,10,14,25.0
+TO,Manobra de mudança de faixa,86,5,10,11.63
+TO,Animais na Pista,50,5,6,12.0
+TO,Condutor Dormindo,56,5,5,8.93
+TO,Condutor deixou de manter distância do veículo da frente,92,3,3,3.26
+TO,Avarias e/ou desgaste excessivo no pneu,41,2,2,4.88
+TO,Desrespeitar a preferência no cruzamento,39,1,1,2.56
+TO,Demais falhas mecânicas ou elétricas,92,1,1,1.09

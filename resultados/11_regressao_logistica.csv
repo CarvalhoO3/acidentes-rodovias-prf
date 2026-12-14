@@ -1,0 +1,8 @@
+﻿variavel,comparacao,acidentes_com_condicao,razao_de_chances,ic95_inferior,ic95_superior,z
+atropelamento,Atropelamento de pedestre x outros tipos,9361,9.65,9.15,10.17,84.7
+colisao_frontal,Colisão frontal x outros tipos,14233,7.13,6.82,7.46,86.0
+rural,Área rural x urbana,122498,2.09,2.01,2.18,36.0
+noite,Noite (18h às 6h) x dia,87242,1.61,1.56,1.67,26.3
+pista_simples,Pista simples x dupla ou múltipla,103412,1.48,1.42,1.54,19.6
+fim_de_semana,Sábado ou domingo x dia útil,68788,1.15,1.11,1.19,7.4
+chuva,Chuva ou garoa x outros tempos,28106,0.74,0.7,0.78,-10.7

@@ -1,0 +1,392 @@
+﻿escopo,fator,valor,acidentes,mortos,mortos_por_100
+AC,Fase do dia,Plena Noite,239,22,9.21
+AC,Fase do dia,Pleno dia,483,43,8.9
+AC,Fase do dia,Anoitecer,50,1,2.0
+AC,Tempo,Chuva,45,7,15.56
+AC,Tempo,Sol,42,6,14.29
+AC,Tempo,Céu Claro,543,49,9.02
+AC,Tempo,Nublado,112,7,6.25
+AC,Tipo de pista,Simples,385,58,15.06
+AC,Tipo de pista,Dupla,403,15,3.72
+AC,Área,Rural,405,64,15.8
+AC,Área,Urbana,387,9,2.33
+AL,Fase do dia,Amanhecer,84,21,25.0
+AL,Fase do dia,Plena Noite,748,145,19.39
+AL,Fase do dia,Anoitecer,83,8,9.64
+AL,Fase do dia,Pleno dia,1046,83,7.93
+AL,Tempo,Garoa/Chuvisco,51,7,13.73
+AL,Tempo,Céu Claro,1314,174,13.24
+AL,Tempo,Nublado,266,35,13.16
+AL,Tempo,Chuva,240,26,10.83
+AL,Tempo,Sol,62,5,8.06
+AL,Tipo de pista,Simples,1215,187,15.39
+AL,Tipo de pista,Dupla,739,70,9.47
+AL,Área,Rural,1442,216,14.98
+AL,Área,Urbana,519,41,7.9
+AM,Fase do dia,Plena Noite,125,28,22.4
+AM,Fase do dia,Amanhecer,31,6,19.35
+AM,Fase do dia,Pleno dia,229,23,10.04
+AM,Tempo,Nublado,77,14,18.18
+AM,Tempo,Céu Claro,232,34,14.66
+AM,Tempo,Chuva,35,3,8.57
+AM,Tipo de pista,Simples,375,60,16.0
+AM,Tipo de pista,Dupla,34,3,8.82
+AM,Área,Rural,326,59,18.1
+AM,Área,Urbana,88,4,4.55
+AP,Fase do dia,Plena Noite,169,18,10.65
+AP,Fase do dia,Pleno dia,247,14,5.67
+AP,Tempo,Nublado,57,7,12.28
+AP,Tempo,Céu Claro,313,28,8.95
+AP,Tempo,Sol,30,1,3.33
+AP,Tempo,Chuva,37,0,0.0
+AP,Tipo de pista,Simples,335,35,10.45
+AP,Tipo de pista,Dupla,121,1,0.83
+AP,Área,Rural,206,32,15.53
+AP,Área,Urbana,266,5,1.88
+BA,Fase do dia,Amanhecer,601,148,24.63
+BA,Fase do dia,Plena Noite,4115,841,20.44
+BA,Fase do dia,Anoitecer,658,99,15.05
+BA,Fase do dia,Pleno dia,6644,678,10.2
+BA,Tempo,Nevoeiro/Neblina,115,32,27.83
+BA,Tempo,Chuva,1012,170,16.8
+BA,Tempo,Céu Claro,7874,1167,14.82
+BA,Tempo,Nublado,1696,242,14.27
+BA,Tempo,Garoa/Chuvisco,363,50,13.77
+BA,Tempo,Sol,756,67,8.86
+BA,Tipo de pista,Simples,8825,1589,18.01
+BA,Tipo de pista,Múltipla,414,23,5.56
+BA,Tipo de pista,Dupla,2779,154,5.54
+BA,Área,Rural,8069,1536,19.04
+BA,Área,Urbana,3949,230,5.82
+BR,Fase do dia,Amanhecer,10254,1398,13.63
+BR,Fase do dia,Plena Noite,73603,8535,11.6
+BR,Fase do dia,Anoitecer,11628,895,7.7
+BR,Fase do dia,Pleno dia,118012,7005,5.94
+BR,Tempo,Nevoeiro/Neblina,1794,258,14.38
+BR,Tempo,Céu Claro,135814,11746,8.65
+BR,Tempo,Nublado,32600,2613,8.02
+BR,Tempo,Vento,328,26,7.93
+BR,Tempo,Chuva,20562,1552,7.55
+BR,Tempo,Garoa/Chuvisco,7544,507,6.72
+BR,Tempo,Sol,12059,807,6.69
+BR,Tipo de pista,Simples,103412,12375,11.97
+BR,Tipo de pista,Dupla,89533,4558,5.09
+BR,Tipo de pista,Múltipla,20552,900,4.38
+BR,Área,Rural,122498,13417,10.95
+BR,Área,Urbana,90999,4416,4.85
+CE,Fase do dia,Amanhecer,165,39,23.64
+CE,Fase do dia,Plena Noite,1456,256,17.58
+CE,Fase do dia,Anoitecer,214,22,10.28
+CE,Fase do dia,Pleno dia,2332,176,7.55
+CE,Tempo,Céu Claro,3254,400,12.29
+CE,Tempo,Nublado,362,37,10.22
+CE,Tempo,Chuva,218,22,10.09
+CE,Tempo,Sol,224,18,8.04
+CE,Tempo,Garoa/Chuvisco,57,1,1.75
+CE,Tipo de pista,Simples,2084,375,17.99
+CE,Tipo de pista,Dupla,1211,75,6.19
+CE,Tipo de pista,Múltipla,872,43,4.93
+CE,Área,Rural,2026,310,15.3
+CE,Área,Urbana,2141,183,8.55
+DF,Fase do dia,Plena Noite,918,61,6.64
+DF,Fase do dia,Anoitecer,183,11,6.01
+DF,Fase do dia,Amanhecer,139,5,3.6
+DF,Fase do dia,Pleno dia,1804,55,3.05
+DF,Tempo,Nublado,371,19,5.12
+DF,Tempo,Chuva,256,12,4.69
+DF,Tempo,Céu Claro,2205,95,4.31
+DF,Tempo,Sol,120,4,3.33
+DF,Tempo,Garoa/Chuvisco,57,1,1.75
+DF,Tipo de pista,Simples,349,45,12.89
+DF,Tipo de pista,Dupla,2500,81,3.24
+DF,Tipo de pista,Múltipla,195,6,3.08
+DF,Área,Rural,1044,70,6.7
+DF,Área,Urbana,2000,62,3.1
+ES,Fase do dia,Amanhecer,284,44,15.49
+ES,Fase do dia,Plena Noite,2373,233,9.82
+ES,Fase do dia,Anoitecer,451,24,5.32
+ES,Fase do dia,Pleno dia,4170,199,4.77
+ES,Tempo,Chuva,612,50,8.17
+ES,Tempo,Garoa/Chuvisco,159,12,7.55
+ES,Tempo,Nublado,1379,103,7.47
+ES,Tempo,Céu Claro,4462,296,6.63
+ES,Tempo,Sol,575,26,4.52
+ES,Tipo de pista,Simples,3870,354,9.15
+ES,Tipo de pista,Dupla,2404,109,4.53
+ES,Tipo de pista,Múltipla,1004,37,3.69
+ES,Área,Rural,3974,386,9.71
+ES,Área,Urbana,3304,114,3.45
+GO,Fase do dia,Amanhecer,563,74,13.14
+GO,Fase do dia,Plena Noite,3394,427,12.58
+GO,Fase do dia,Anoitecer,512,36,7.03
+GO,Fase do dia,Pleno dia,5169,358,6.93
+GO,Tempo,Nevoeiro/Neblina,54,8,14.81
+GO,Tempo,Garoa/Chuvisco,192,24,12.5
+GO,Tempo,Céu Claro,6937,661,9.53
+GO,Tempo,Nublado,1024,91,8.89
+GO,Tempo,Chuva,866,64,7.39
+GO,Tempo,Sol,380,26,6.84
+GO,Tempo,Vento,30,1,3.33
+GO,Tipo de pista,Simples,3351,502,14.98
+GO,Tipo de pista,Dupla,5865,367,6.26
+GO,Tipo de pista,Múltipla,422,26,6.16
+GO,Área,Rural,5716,673,11.77
+GO,Área,Urbana,3922,222,5.66
+MA,Fase do dia,Amanhecer,155,54,34.84
+MA,Fase do dia,Plena Noite,1308,394,30.12
+MA,Fase do dia,Anoitecer,200,58,29.0
+MA,Fase do dia,Pleno dia,1900,306,16.11
+MA,Tempo,Céu Claro,2659,632,23.77
+MA,Tempo,Nublado,300,70,23.33
+MA,Tempo,Sol,239,45,18.83
+MA,Tempo,Chuva,199,31,15.58
+MA,Tempo,Garoa/Chuvisco,68,7,10.29
+MA,Tipo de pista,Simples,2682,741,27.63
+MA,Tipo de pista,Múltipla,71,6,8.45
+MA,Tipo de pista,Dupla,810,65,8.02
+MA,Área,Rural,1936,608,31.4
+MA,Área,Urbana,1627,204,12.54
+MG,Fase do dia,Amanhecer,1469,193,13.14
+MG,Fase do dia,Plena Noite,8972,1006,11.21
+MG,Fase do dia,Anoitecer,1441,109,7.56
+MG,Fase do dia,Pleno dia,16001,977,6.11
+MG,Tempo,Nevoeiro/Neblina,182,26,14.29
+MG,Tempo,Vento,64,7,10.94
+MG,Tempo,Céu Claro,17309,1467,8.48
+MG,Tempo,Nublado,4297,354,8.24
+MG,Tempo,Garoa/Chuvisco,632,51,8.07
+MG,Tempo,Sol,1713,137,8.0
+MG,Tempo,Chuva,3306,218,6.59
+MG,Tipo de pista,Simples,14121,1591,11.27
+MG,Tipo de pista,Dupla,12599,651,5.17
+MG,Tipo de pista,Múltipla,1163,43,3.7
+MG,Área,Rural,19574,1941,9.92
+MG,Área,Urbana,8309,344,4.14
+MS,Fase do dia,Amanhecer,350,41,11.71
+MS,Fase do dia,Plena Noite,1915,209,10.91
+MS,Fase do dia,Pleno dia,2604,240,9.22
+MS,Fase do dia,Anoitecer,315,26,8.25
+MS,Tempo,Nevoeiro/Neblina,46,7,15.22
+MS,Tempo,Garoa/Chuvisco,96,12,12.5
+MS,Tempo,Chuva,266,28,10.53
+MS,Tempo,Sol,207,21,10.14
+MS,Tempo,Nublado,609,60,9.85
+MS,Tempo,Céu Claro,3857,378,9.8
+MS,Tipo de pista,Simples,4291,466,10.86
+MS,Tipo de pista,Dupla,872,50,5.73
+MS,Área,Rural,3837,449,11.7
+MS,Área,Urbana,1347,67,4.97
+MT,Fase do dia,Plena Noite,2555,329,12.88
+MT,Fase do dia,Amanhecer,456,57,12.5
+MT,Fase do dia,Pleno dia,4020,335,8.33
+MT,Fase do dia,Anoitecer,477,37,7.76
+MT,Tempo,Nevoeiro/Neblina,58,12,20.69
+MT,Tempo,Chuva,670,69,10.3
+MT,Tempo,Céu Claro,5161,531,10.29
+MT,Tempo,Nublado,858,80,9.32
+MT,Tempo,Garoa/Chuvisco,173,15,8.67
+MT,Tempo,Sol,418,31,7.42
+MT,Tipo de pista,Simples,5135,607,11.82
+MT,Tipo de pista,Múltipla,67,7,10.45
+MT,Tipo de pista,Dupla,2306,144,6.24
+MT,Área,Rural,5195,641,12.34
+MT,Área,Urbana,2313,117,5.06
+PA,Fase do dia,Amanhecer,183,74,40.44
+PA,Fase do dia,Plena Noite,1073,307,28.61
+PA,Fase do dia,Anoitecer,178,33,18.54
+PA,Fase do dia,Pleno dia,1557,233,14.96
+PA,Tempo,Nublado,319,85,26.65
+PA,Tempo,Garoa/Chuvisco,59,15,25.42
+PA,Tempo,Sol,189,39,20.63
+PA,Tempo,Céu Claro,2032,402,19.78
+PA,Tempo,Chuva,190,36,18.95
+PA,Tipo de pista,Simples,2303,575,24.97
+PA,Tipo de pista,Dupla,678,72,10.62
+PA,Área,Rural,1979,507,25.62
+PA,Área,Urbana,1012,140,13.83
+PB,Fase do dia,Amanhecer,180,30,16.67
+PB,Fase do dia,Plena Noite,1925,195,10.13
+PB,Fase do dia,Anoitecer,322,23,7.14
+PB,Fase do dia,Pleno dia,3035,160,5.27
+PB,Tempo,Céu Claro,3807,298,7.83
+PB,Tempo,Nublado,536,39,7.28
+PB,Tempo,Chuva,486,31,6.38
+PB,Tempo,Sol,433,24,5.54
+PB,Tempo,Garoa/Chuvisco,144,6,4.17
+PB,Tipo de pista,Simples,2053,241,11.74
+PB,Tipo de pista,Dupla,3211,159,4.95
+PB,Tipo de pista,Múltipla,198,8,4.04
+PB,Área,Rural,2478,278,11.22
+PB,Área,Urbana,2984,130,4.36
+PE,Fase do dia,Amanhecer,323,67,20.74
+PE,Fase do dia,Plena Noite,3353,517,15.42
+PE,Fase do dia,Anoitecer,463,39,8.42
+PE,Fase do dia,Pleno dia,5107,304,5.95
+PE,Tempo,Céu Claro,6538,676,10.34
+PE,Tempo,Chuva,654,64,9.79
+PE,Tempo,Garoa/Chuvisco,254,24,9.45
+PE,Tempo,Nublado,1045,98,9.38
+PE,Tempo,Sol,623,48,7.7
+PE,Tempo,Vento,30,1,3.33
+PE,Tipo de pista,Simples,3276,565,17.25
+PE,Tipo de pista,Dupla,4831,312,6.46
+PE,Tipo de pista,Múltipla,1139,50,4.39
+PE,Área,Rural,4512,637,14.12
+PE,Área,Urbana,4734,290,6.13
+PI,Fase do dia,Amanhecer,189,41,21.69
+PI,Fase do dia,Plena Noite,1677,242,14.43
+PI,Fase do dia,Anoitecer,223,25,11.21
+PI,Fase do dia,Pleno dia,2195,180,8.2
+PI,Tempo,Nublado,354,55,15.54
+PI,Tempo,Chuva,181,26,14.36
+PI,Tempo,Céu Claro,3249,371,11.42
+PI,Tempo,Sol,382,25,6.54
+PI,Tempo,Garoa/Chuvisco,54,3,5.56
+PI,Tipo de pista,Simples,2795,423,15.13
+PI,Tipo de pista,Múltipla,522,30,5.75
+PI,Tipo de pista,Dupla,967,35,3.62
+PI,Área,Rural,1855,348,18.76
+PI,Área,Urbana,2429,140,5.76
+PR,Fase do dia,Plena Noite,7877,846,10.74
+PR,Fase do dia,Amanhecer,1157,100,8.64
+PR,Fase do dia,Anoitecer,1251,98,7.83
+PR,Fase do dia,Pleno dia,12038,717,5.96
+PR,Tempo,Nevoeiro/Neblina,351,46,13.11
+PR,Tempo,Nublado,4001,326,8.15
+PR,Tempo,Céu Claro,12660,1023,8.08
+PR,Tempo,Garoa/Chuvisco,1211,93,7.68
+PR,Tempo,Chuva,2590,174,6.72
+PR,Tempo,Sol,1194,77,6.45
+PR,Tempo,Vento,36,2,5.56
+PR,Tipo de pista,Simples,8933,1002,11.22
+PR,Tipo de pista,Dupla,12498,717,5.74
+PR,Tipo de pista,Múltipla,892,42,4.71
+PR,Área,Rural,13504,1287,9.53
+PR,Área,Urbana,8819,474,5.37
+RJ,Fase do dia,Amanhecer,846,79,9.34
+RJ,Fase do dia,Plena Noite,6325,519,8.21
+RJ,Fase do dia,Anoitecer,926,46,4.97
+RJ,Fase do dia,Pleno dia,10299,336,3.26
+RJ,Tempo,Nevoeiro/Neblina,100,14,14.0
+RJ,Tempo,Chuva,1883,113,6.0
+RJ,Tempo,Nublado,2793,167,5.98
+RJ,Tempo,Céu Claro,11957,623,5.21
+RJ,Tempo,Garoa/Chuvisco,655,27,4.12
+RJ,Tempo,Sol,782,21,2.69
+RJ,Tipo de pista,Simples,7151,403,5.64
+RJ,Tipo de pista,Dupla,8944,496,5.55
+RJ,Tipo de pista,Múltipla,2301,81,3.52
+RJ,Área,Rural,9638,575,5.97
+RJ,Área,Urbana,8758,405,4.62
+RN,Fase do dia,Amanhecer,143,24,16.78
+RN,Fase do dia,Plena Noite,1674,157,9.38
+RN,Fase do dia,Anoitecer,238,21,8.82
+RN,Fase do dia,Pleno dia,2565,126,4.91
+RN,Tempo,Céu Claro,3550,272,7.66
+RN,Tempo,Nublado,379,26,6.86
+RN,Tempo,Garoa/Chuvisco,72,4,5.56
+RN,Tempo,Sol,341,17,4.99
+RN,Tempo,Chuva,231,7,3.03
+RN,Tipo de pista,Simples,2146,236,11.0
+RN,Tipo de pista,Dupla,2062,81,3.93
+RN,Tipo de pista,Múltipla,412,11,2.67
+RN,Área,Rural,2071,220,10.62
+RN,Área,Urbana,2549,108,4.24
+RO,Fase do dia,Amanhecer,217,31,14.29
+RO,Fase do dia,Plena Noite,1366,138,10.1
+RO,Fase do dia,Anoitecer,268,21,7.84
+RO,Fase do dia,Pleno dia,2485,124,4.99
+RO,Tempo,Nevoeiro/Neblina,32,3,9.38
+RO,Tempo,Sol,306,28,9.15
+RO,Tempo,Nublado,569,42,7.38
+RO,Tempo,Céu Claro,2959,214,7.23
+RO,Tempo,Chuva,281,18,6.41
+RO,Tempo,Garoa/Chuvisco,101,1,0.99
+RO,Tipo de pista,Simples,2845,272,9.56
+RO,Tipo de pista,Dupla,1241,38,3.06
+RO,Tipo de pista,Múltipla,250,4,1.6
+RO,Área,Rural,2072,268,12.93
+RO,Área,Urbana,2264,46,2.03
+RR,Fase do dia,Plena Noite,181,43,23.76
+RR,Fase do dia,Pleno dia,188,31,16.49
+RR,Tempo,Chuva,30,11,36.67
+RR,Tempo,Nublado,39,11,28.21
+RR,Tempo,Céu Claro,291,55,18.9
+RR,Tipo de pista,Simples,365,80,21.92
+RR,Tipo de pista,Dupla,44,5,11.36
+RR,Área,Rural,340,75,22.06
+RR,Área,Urbana,81,10,12.35
+RS,Fase do dia,Amanhecer,758,82,10.82
+RS,Fase do dia,Plena Noite,5105,454,8.89
+RS,Fase do dia,Anoitecer,895,44,4.92
+RS,Fase do dia,Pleno dia,8285,389,4.7
+RS,Tempo,Nevoeiro/Neblina,302,26,8.61
+RS,Tempo,Céu Claro,9246,609,6.59
+RS,Tempo,Nublado,2366,148,6.26
+RS,Tempo,Sol,753,46,6.11
+RS,Tempo,Chuva,1632,99,6.07
+RS,Tempo,Garoa/Chuvisco,649,33,5.08
+RS,Tipo de pista,Simples,8998,737,8.19
+RS,Tipo de pista,Dupla,4773,191,4.0
+RS,Tipo de pista,Múltipla,1272,41,3.22
+RS,Área,Rural,8585,705,8.21
+RS,Área,Urbana,6458,264,4.09
+SC,Fase do dia,Amanhecer,1018,90,8.84
+SC,Fase do dia,Plena Noite,8394,563,6.71
+SC,Fase do dia,Anoitecer,1283,55,4.29
+SC,Fase do dia,Pleno dia,13674,506,3.7
+SC,Tempo,Nevoeiro/Neblina,314,28,8.92
+SC,Tempo,Chuva,2956,175,5.92
+SC,Tempo,Nublado,5622,305,5.43
+SC,Tempo,Garoa/Chuvisco,1553,84,5.41
+SC,Tempo,Céu Claro,12511,569,4.55
+SC,Tempo,Sol,1182,44,3.72
+SC,Tipo de pista,Simples,10979,764,6.96
+SC,Tipo de pista,Múltipla,5309,259,4.88
+SC,Tipo de pista,Dupla,8081,191,2.36
+SC,Área,Rural,12299,824,6.7
+SC,Área,Urbana,12070,390,3.23
+SE,Fase do dia,Amanhecer,43,6,13.95
+SE,Fase do dia,Plena Noite,649,71,10.94
+SE,Fase do dia,Pleno dia,961,67,6.97
+SE,Fase do dia,Anoitecer,70,4,5.71
+SE,Tempo,Chuva,212,21,9.91
+SE,Tempo,Nublado,269,24,8.92
+SE,Tempo,Céu Claro,1081,92,8.51
+SE,Tempo,Garoa/Chuvisco,38,3,7.89
+SE,Tempo,Sol,85,5,5.88
+SE,Tipo de pista,Simples,840,102,12.14
+SE,Tipo de pista,Múltipla,42,3,7.14
+SE,Tipo de pista,Dupla,841,43,5.11
+SE,Área,Rural,1132,113,9.98
+SE,Área,Urbana,591,35,5.92
+SP,Fase do dia,Plena Noite,4973,377,7.58
+SP,Fase do dia,Amanhecer,704,46,6.53
+SP,Fase do dia,Anoitecer,728,26,3.57
+SP,Fase do dia,Pleno dia,7914,231,2.92
+SP,Tempo,Nevoeiro/Neblina,112,6,5.36
+SP,Tempo,Nublado,2679,135,5.04
+SP,Tempo,Céu Claro,8299,411,4.95
+SP,Tempo,Vento,47,2,4.26
+SP,Tempo,Sol,872,34,3.9
+SP,Tempo,Garoa/Chuvisco,799,31,3.88
+SP,Tempo,Chuva,1354,50,3.69
+SP,Tipo de pista,Dupla,8323,406,4.88
+SP,Tipo de pista,Simples,2323,109,4.69
+SP,Tipo de pista,Múltipla,3673,165,4.49
+SP,Área,Rural,7047,349,4.95
+SP,Área,Urbana,7272,331,4.55
+TO,Fase do dia,Amanhecer,119,29,24.37
+TO,Fase do dia,Plena Noite,744,137,18.41
+TO,Fase do dia,Anoitecer,119,17,14.29
+TO,Fase do dia,Pleno dia,1060,114,10.75
+TO,Tempo,Chuva,120,27,22.5
+TO,Tempo,Nublado,221,33,14.93
+TO,Tempo,Céu Claro,1514,219,14.46
+TO,Tempo,Sol,105,7,6.67
+TO,Tempo,Garoa/Chuvisco,46,2,4.35
+TO,Tipo de pista,Simples,1387,256,18.46
+TO,Tipo de pista,Dupla,396,27,6.82
+TO,Tipo de pista,Múltipla,259,14,5.41
+TO,Área,Rural,1236,246,19.9
+TO,Área,Urbana,806,51,6.33

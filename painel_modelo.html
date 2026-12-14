@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acidentes nas rodovias federais: onde e quando matam mais | Luan Carvalho</title>
+<meta name="description" content="Painel com $acidentes acidentes registrados pela PRF de $periodo: tipos, causas, horários, condições e os trechos de 10 km com mais mortes, no Brasil e em cada estado.">
+<meta name="theme-color" content="#ECEEE9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='16' width='6' height='12' fill='%2318202D'/%3E%3Crect x='13' y='9' width='6' height='19' fill='%23F2C230'/%3E%3Crect x='22' y='4' width='6' height='24' fill='%2318202D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<style>
+/* Mesma família visual do portfólio (carvalhoo3.github.io): papel frio, tinta grafite,
+   cobalto para ação e marca-texto amarelo só no dado que importa.
+   Detalhe próprio deste painel: "a estrada", cada BR desenhada em trechos de 10 km. */
+:root {
+  --papel: #ECEEE9;
+  --papel-2: #E1E5DE;
+  --folha: #F7F8F5;
+  --tinta: #18202D;
+  --grafite: #475163;
+  --linha: rgba(24, 32, 45, 0.16);
+  --linha-forte: rgba(24, 32, 45, 0.32);
+  --cobalto: #2B45D8;
+  --cobalto-escuro: #1F34AE;
+  --marca-texto: #F2C230;
+  --abaixo: #7D8696;
+  --asfalto-vazio: #D3D8CF;
+
+  --fonte: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --texto: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --pequeno: 0.875rem;
+  --mini: 0.8125rem;
+  --titulo: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --display: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  --numero: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+
+  --margem: clamp(1rem, 0.5rem + 2.6vw, 3rem);
+  --largura: 78rem;
+  --espaco-secao: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  --raio: 6px;
+
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --rapido: 180ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 8.5rem; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--fonte); font-size: var(--texto); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+/* sem tabular-nums: nesta fonte a vírgula e o ponto de milhar ficam largos ("1 . 315").
+   O alinhamento das colunas vem do texto à direita. */
+::selection { background: var(--marca-texto); color: var(--tinta); }
+a { color: var(--cobalto); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--cobalto-escuro); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
+.pular { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--tinta); color: var(--papel); padding: 0.75rem 1rem; text-decoration: none; }
+.pular:focus { top: 1rem; color: var(--papel); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Cabeçalho */
+.cabecalho {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.4rem var(--margem);
+  background: color-mix(in srgb, var(--papel) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linha);
+}
+.marca { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; color: var(--tinta); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.marca:hover { color: var(--tinta); }
+.marca small { font-size: 1em; font-weight: 500; color: var(--grafite); }
+.cabecalho nav ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.cabecalho nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; color: var(--tinta); text-decoration: none; font-size: var(--pequeno); font-weight: 550; }
+.cabecalho nav a:hover { color: var(--cobalto); text-decoration: underline; }
+.nav-secao { display: none; }
+@media (min-width: 56rem) { .nav-secao { display: list-item; } }
+@media (max-width: 24rem) { .marca small { display: none; } }
+
+.miolo { max-width: var(--largura); margin: 0 auto; padding: 0 var(--margem); }
+
+/* Topo */
+.topo { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 0; }
+.sobrelinha { margin: 0 0 0.9rem; font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
+.topo h1 { font-size: var(--display); letter-spacing: -0.045em; line-height: 0.98; max-width: 18ch; margin-bottom: 1.1rem; }
+.lide { font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.3125rem); line-height: 1.45; max-width: 54ch; }
+.grifo {
+  background: linear-gradient(transparent 58%, var(--marca-texto) 58%, var(--marca-texto) 92%, transparent 92%);
+  padding: 0 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* Peso de cada tipo: acidentes x mortes */
+.peso { margin: 2.25rem 0 0; padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); background: var(--folha); border: 1px solid var(--linha); border-radius: var(--raio); }
+.peso h2 { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); letter-spacing: -0.02em; margin-bottom: 1.1rem; }
+.peso-linha { display: grid; gap: 0.35rem; margin-bottom: 0.9rem; }
+.peso-rotulo { font-size: var(--pequeno); font-weight: 650; }
+.faixa { display: flex; gap: 2px; height: 2.75rem; border-radius: 4px; overflow: hidden; transform-origin: left; animation: crescer 900ms var(--saida) both; }
+.faixa + .faixa { animation-delay: 120ms; }
+.faixa > span { display: block; height: 100%; min-width: 3px; }
+.p-frontal { background: var(--marca-texto); }
+.p-atrop { background: var(--tinta); }
+.p-resto { background: repeating-linear-gradient(135deg, var(--papel-2) 0 6px, #C5CBC0 6px 8px); box-shadow: inset 0 0 0 1px var(--linha); }
+@keyframes crescer { from { transform: scaleX(0); } to { transform: none; } }
+.faixa-legenda { display: grid; gap: 0.75rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.faixa-legenda li { display: grid; grid-template-columns: 0.9rem 1fr; gap: 0.6rem; align-items: start; font-size: var(--pequeno); color: var(--grafite); line-height: 1.4; }
+.faixa-legenda i { width: 0.9rem; height: 0.9rem; border-radius: 2px; margin-top: 0.3rem; }
+.faixa-legenda b { display: block; font-size: 1.25rem; color: var(--tinta); letter-spacing: -0.02em; line-height: 1.2; }
+@media (min-width: 40rem) { .faixa-legenda { grid-template-columns: repeat(3, 1fr); } }
+
+/* Indicadores */
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
+.indicadores li { display: grid; gap: 0.3rem; align-content: start; padding: 1.25rem 1.25rem 1.25rem 0; border-bottom: 1px solid var(--linha); }
+.ind-rotulo { font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
+.ind-valor { font-size: var(--numero); font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
+.ind-valor small { font-size: 0.5em; letter-spacing: 0; font-weight: 600; margin-left: 0.15em; }
+.ind-contexto { font-size: var(--mini); color: var(--grafite); line-height: 1.45; max-width: 30ch; }
+
+/* Filtro global: fica preso logo abaixo do cabeçalho */
+.filtro {
+  position: sticky; top: 3.3rem; z-index: 15; margin: 2.5rem calc(-1 * var(--margem)) 0; padding: 0.6rem var(--margem);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;
+  background: color-mix(in srgb, var(--papel) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linha);
+}
+.filtro-rotulo { font-size: var(--mini); font-weight: 650; color: var(--grafite); }
+.filtro .alternar { gap: 0.35rem; }
+.filtro select { width: auto; min-width: 11rem; }
+.filtro-estado { margin: 0; font-size: var(--mini); color: var(--grafite); max-width: none; }
+.filtro-estado strong { color: var(--tinta); }
+@media (max-width: 40rem) {
+  .filtro { gap: 0.35rem 0.5rem; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+  .filtro-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .filtro select { flex: 1 1 7.5rem; min-width: 0; }
+  .filtro-estado { flex-basis: 100%; font-size: 0.75rem; line-height: 1.35; }
+}
+
+/* Seções: pergunta e resposta à esquerda, a prova à direita */
+.secao { display: grid; gap: 1.25rem 2.5rem; padding-top: var(--espaco-secao); }
+.secao-cabeca .num { display: block; font-size: var(--pequeno); font-weight: 700; color: var(--cobalto); margin-bottom: 0.5rem; }
+.secao-cabeca h2 { font-size: var(--titulo); margin-bottom: 0.9rem; }
+.resposta { font-size: 1.0625rem; line-height: 1.5; max-width: 38ch; }
+.secao-cabeca .apoio { font-size: var(--pequeno); color: var(--grafite); max-width: 40ch; }
+@media (min-width: 62rem) {
+  .secao { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .secao-cabeca { position: sticky; top: 9rem; align-self: start; }
+}
+
+.painel { background: var(--folha); border: 1px solid var(--linha); border-radius: var(--raio); padding: clamp(1rem, 0.75rem + 1vw, 1.5rem); min-width: 0; }
+.painel-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; margin-bottom: 1rem; }
+.painel-titulo { margin: 0 0 0.75rem; font-size: var(--pequeno); font-weight: 650; max-width: none; }
+.painel-titulo span { display: block; font-weight: 450; color: var(--grafite); }
+
+/* Controles */
+.alternar { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.alternar legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.chip {
+  min-height: 44px; padding: 0 0.85rem; border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--tinta) 40%, transparent); background: transparent; color: var(--tinta);
+  font: inherit; font-size: var(--mini); font-weight: 600; cursor: pointer;
+  transition: background-color var(--rapido) var(--saida), color var(--rapido) var(--saida), transform var(--rapido) var(--saida), border-color var(--rapido);
+}
+.chip:hover { border-color: var(--tinta); }
+.chip:active { transform: scale(0.97); }
+.chip[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+select {
+  min-height: 44px; width: 100%; padding: 0 0.85rem;
+  font: inherit; font-size: 0.9375rem; color: var(--tinta);
+  background: var(--folha); border: 1.5px solid var(--linha-forte); border-radius: var(--raio);
+  transition: border-color var(--rapido);
+}
+select:hover { border-color: var(--tinta); }
+select.escolhido { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+
+/* Barras horizontais em HTML */
+.barras { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.barra {
+  display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; gap: 0.15rem 0.75rem; align-items: center;
+  width: 100%; padding: 0.4rem 0.5rem; border: 0; border-radius: 4px; background: transparent;
+  font: inherit; color: inherit; text-align: left;
+  transition: background-color var(--rapido);
+}
+button.barra { cursor: pointer; }
+.barra:hover, .barra.ativa { background: var(--papel-2); }
+.barra.ativa .barra-nome { font-weight: 700; }
+.barra-nome { grid-column: 1 / -1; font-size: var(--mini); line-height: 1.3; }
+.barra-trilho { position: relative; height: 0.85rem; }
+.barra-cheia { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: 0 3px 3px 0; background: var(--cobalto); transform-origin: left; transition: transform 520ms var(--saida), background-color var(--rapido); }
+.barra-cheia.abaixo { background: var(--abaixo); }
+.barra-cheia.marcada { background: var(--marca-texto); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.barra-media { position: absolute; top: -0.3rem; bottom: -0.3rem; width: 0; border-left: 2px dashed var(--tinta); }
+.barra-valor { font-size: var(--pequeno); font-weight: 700; text-align: right; white-space: nowrap; }
+@media (min-width: 40rem) {
+  .barras.largas .barra { grid-template-columns: minmax(10rem, 17rem) minmax(0, 1fr) 4.5rem; }
+  .barras.largas .barra-nome { grid-column: auto; text-align: right; }
+}
+.grupo-titulo { margin: 1.1rem 0 0.25rem; padding-left: 0.5rem; font-size: var(--mini); font-weight: 700; color: var(--grafite); max-width: none; }
+.grupo-titulo:first-child { margin-top: 0; }
+.legenda-media { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 1rem 0 0; font-size: var(--mini); color: var(--grafite); }
+.legenda-media span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legenda-media i { display: inline-block; width: 0.9rem; height: 0.7rem; border-radius: 2px; }
+.legenda-media i.tracejado { width: 0; height: 1rem; border-left: 2px dashed var(--tinta); border-radius: 0; }
+.legenda-media i.listrado { background: repeating-linear-gradient(135deg, var(--folha) 0 3px, var(--abaixo) 3px 4px); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+
+/* Mapa de calor dia x horário */
+.calor { display: grid; grid-template-columns: 2.6rem repeat(8, minmax(0, 1fr)); gap: 3px; margin: 0; }
+.calor-cab { font-size: 0.6875rem; color: var(--grafite); text-align: center; line-height: 1.15; align-self: end; padding-bottom: 0.2rem; }
+.calor-dia { font-size: var(--mini); font-weight: 650; color: var(--grafite); align-self: center; }
+.celula {
+  position: relative; display: grid; place-items: center; min-height: 2.6rem; border-radius: 3px;
+  font-size: 0.75rem; font-weight: 700;
+  transition: background-color 320ms var(--saida), color 320ms var(--saida), transform var(--rapido) var(--saida);
+}
+.celula:hover, .celula:focus-visible { transform: scale(1.06); z-index: 1; box-shadow: 0 0 0 2px var(--tinta); }
+.celula.poucos { background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgba(24, 32, 45, 0.18) 4px 5px) !important; }
+.celula .v { display: none; }
+@media (min-width: 34rem) { .celula .v { display: inline; } }
+.rampa { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0 0; font-size: var(--mini); color: var(--grafite); }
+.rampa-barra { flex: 0 1 12rem; height: 0.7rem; border-radius: 2px; }
+
+/* Razão de chances: ponto e intervalo, eixo em escala log */
+.chances { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.2rem; }
+.chance { display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem; gap: 0.15rem 0.75rem; align-items: center; padding: 0.4rem 0.5rem; border-radius: 4px; }
+.chance:hover, .chance:focus-visible { background: var(--papel-2); }
+.chance-nome { grid-column: 1 / -1; font-size: var(--mini); line-height: 1.3; }
+.chance-eixo { position: relative; height: 1rem; }
+.chance-eixo .um { position: absolute; top: -0.35rem; bottom: -0.35rem; border-left: 2px dashed var(--tinta); }
+.chance-eixo .ic { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--tinta); }
+.chance-eixo .ponto { position: absolute; top: 50%; width: 0.85rem; height: 0.85rem; margin: -0.425rem 0 0 -0.425rem; border-radius: 50%; background: var(--cobalto); border: 2px solid var(--folha); }
+.chance-eixo .ponto.menor { background: var(--abaixo); }
+.chance-valor { font-size: var(--pequeno); font-weight: 700; text-align: right; }
+@media (min-width: 40rem) {
+  .chance { grid-template-columns: minmax(10rem, 17rem) minmax(0, 1fr) 3.5rem; }
+  .chance-nome { grid-column: auto; text-align: right; }
+}
+.escala { display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem; gap: 0 0.75rem; padding: 0 0.5rem; font-size: 0.6875rem; color: var(--grafite); }
+.escala-marcas { position: relative; height: 1.2rem; }
+.escala-marcas span { position: absolute; transform: translateX(-50%); }
+@media (min-width: 40rem) { .escala { grid-template-columns: minmax(10rem, 17rem) minmax(0, 1fr) 3.5rem; } .escala::before { content: ""; } }
+
+/* Assinatura: a estrada. Cada linha é uma BR; cada traço, 10 km */
+.estradas { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
+.estrada { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) 2.6rem; gap: 0.6rem; align-items: center; padding: 0.15rem 0.25rem; border-radius: 4px; }
+.estrada:hover, .estrada:focus-visible { background: var(--papel-2); }
+.estrada-nome { font-size: var(--mini); font-weight: 700; white-space: nowrap; }
+.estrada-total { font-size: var(--mini); font-weight: 700; text-align: right; }
+.asfalto { position: relative; height: 1.1rem; }
+.asfalto > span { position: absolute; top: 0; bottom: 0; border-radius: 1px; }
+.asfalto > span.morte { top: -0.15rem; bottom: -0.15rem; }
+.estrada-escala { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) 2.6rem; gap: 0.6rem; padding: 0 0.25rem; margin-top: 0.35rem; font-size: 0.6875rem; color: var(--grafite); }
+.estrada-escala div { display: flex; justify-content: space-between; border-top: 1px solid var(--linha-forte); padding-top: 0.2rem; }
+.legenda-estrada { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; margin: 1rem 0 0; font-size: var(--mini); color: var(--grafite); }
+.legenda-estrada span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.legenda-estrada i { display: inline-block; width: 1.1rem; height: 0.7rem; border-radius: 1px; }
+
+/* Dica flutuante */
+.dica {
+  position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; max-width: min(18rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.75rem; border-radius: var(--raio); background: var(--tinta); color: var(--papel);
+  font-size: var(--mini); line-height: 1.45; box-shadow: 0 8px 24px rgba(24, 32, 45, 0.22);
+  opacity: 0; transition: opacity 120ms;
+}
+.dica.visivel { opacity: 1; }
+.dica b { display: block; font-size: var(--pequeno); margin-bottom: 0.15rem; }
+
+/* Tabelas: cabeçalho fixo, números à direita, rolagem própria */
+.tabela-rolagem { overflow: auto; max-height: 34rem; border: 1px solid var(--linha); border-radius: 4px; background: var(--folha); margin-top: 1.5rem; }
+table { width: 100%; border-collapse: collapse; font-size: var(--mini); }
+thead th { position: sticky; top: 0; z-index: 1; background: var(--papel-2); text-align: left; font-weight: 650; color: var(--grafite); line-height: 1.25; padding: 0; border-bottom: 1px solid var(--linha-forte); }
+th button { white-space: nowrap; display: flex; align-items: center; gap: 0.3rem; width: 100%; min-height: 44px; padding: 0.35rem 0.55rem; text-align: inherit; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; }
+th button:hover, th[aria-sort] button { color: var(--tinta); }
+th .seta { display: inline-block; width: 0.8em; font-size: 0.8em; }
+th.num, td.num { text-align: right; }
+th.num button { justify-content: flex-end; }
+td { padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--linha); vertical-align: middle; white-space: nowrap; }
+tbody tr:hover { background: var(--papel); }
+td.nome { min-width: 10rem; }
+td.anos { letter-spacing: 0.02em; }
+.vazio { padding: 1.5rem 0.75rem; text-align: center; color: var(--grafite); white-space: normal; }
+.nota-tabela { margin: 0.75rem 0 0; font-size: 0.75rem; color: var(--grafite); max-width: none; }
+
+/* Recomendação */
+.recomendacoes { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.recomendacoes li { padding: clamp(1.1rem, 0.9rem + 1vw, 1.5rem); background: var(--folha); border: 1px solid var(--linha); border-left: 4px solid var(--marca-texto); border-radius: var(--raio); }
+.recomendacoes h3 { font-size: 1.125rem; letter-spacing: -0.015em; margin-bottom: 0.5rem; }
+.recomendacoes p { margin: 0; color: var(--tinta); }
+
+/* Imagens de reserva: aparecem só sem JavaScript */
+.reserva-img { display: block; width: 100%; height: auto; border-radius: 4px; outline: 1px solid rgba(0, 0, 0, 0.1); outline-offset: -1px; }
+.reserva-img + .reserva-img { margin-top: 1rem; }
+.com-js .reserva-img { display: none; }
+
+/* Como foi feito */
+.feito { display: grid; margin: 0; }
+.feito > div { display: grid; gap: 0.2rem 2rem; padding: 1rem 0; border-top: 1px solid var(--linha); }
+.feito > div:last-child { border-bottom: 1px solid var(--linha); }
+.feito dt { font-weight: 700; }
+.feito dd { margin: 0; color: var(--grafite); }
+@media (min-width: 40rem) { .feito > div { grid-template-columns: 9rem 1fr; } }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.15rem;
+  border: 1.5px solid var(--tinta); border-radius: 999px; color: var(--tinta); background: transparent;
+  font-weight: 600; font-size: var(--pequeno); text-decoration: none;
+  transition: background-color var(--rapido) var(--saida), color var(--rapido) var(--saida), transform var(--rapido) var(--saida);
+}
+.botao:hover { background: var(--tinta); color: var(--papel); text-decoration: none; }
+.botao:active { transform: scale(0.97); }
+.botao-principal { background: var(--cobalto); border-color: var(--cobalto); color: #fff; }
+.botao-principal:hover { background: var(--cobalto-escuro); border-color: var(--cobalto-escuro); color: #fff; }
+
+.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: var(--espaco-secao); padding: 1.5rem 0 2rem; border-top: 1px solid var(--linha); color: var(--grafite); font-size: var(--mini); }
+.rodape p { margin: 0; max-width: 70ch; }
+
+/* troca de estado: o painel pisca de leve para mostrar que mudou */
+.trocou { animation: trocou 420ms var(--saida); }
+@keyframes trocou { from { opacity: 0.35; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
+@media print {
+  .cabecalho, .filtro, .alternar, .acoes { display: none; }
+  .tabela-rolagem { max-height: none; overflow: visible; }
+}
+</style>
+<noscript><style>.so-com-js { display: none !important; }</style></noscript>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="cabecalho">
+  <a class="marca" href="https://carvalhoo3.github.io/" aria-label="Luan Carvalho, voltar ao portfólio">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="6" height="12" fill="currentColor"/><rect x="13" y="9" width="6" height="19" fill="#F2C230"/><rect x="22" y="4" width="6" height="24" fill="currentColor"/></svg>
+    <span>Luan Carvalho <small>· portfólio</small></span>
+  </a>
+  <nav aria-label="Seções do painel">
+    <ul>
+      <li class="nav-secao"><a href="#quando">Quando</a></li>
+      <li class="nav-secao"><a href="#onde">Onde</a></li>
+      <li class="nav-secao"><a href="#o-que-fazer">O que fazer</a></li>
+      <li class="nav-secao"><a href="#como-foi-feito">Como foi feito</a></li>
+      <li><a href="https://github.com/CarvalhoO3/acidentes-rodovias-prf">Código</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo" class="miolo">
+  <section class="topo" aria-labelledby="titulo">
+    <p class="sobrelinha">Análise de dados · PRF, rodovias federais · $periodo</p>
+    <h1 id="titulo">Onde e quando os acidentes nas rodovias federais matam mais</h1>
+    <p class="lide">Analisei $acidentes acidentes registrados pela Polícia Rodoviária Federal, com $mortos mortes. O tipo que mais pesa é a batida de frente: <span class="grifo">a colisão frontal é $frontal_pct_acidentes% dos acidentes e $frontal_pct_mortos% das mortes</span>.</p>
+
+    <div class="peso" role="group" aria-labelledby="peso-titulo">
+      <h2 id="peso-titulo">O peso de cada tipo de acidente, em todo o Brasil</h2>
+      <div class="peso-linha">
+        <span class="peso-rotulo">De cada 100 acidentes</span>
+        <div class="faixa" aria-hidden="true">
+          <span class="p-frontal" style="flex: $ac_frontal_css"></span>
+          <span class="p-atrop" style="flex: $ac_atrop_css"></span>
+          <span class="p-resto" style="flex: $ac_resto_css"></span>
+        </div>
+      </div>
+      <div class="peso-linha">
+        <span class="peso-rotulo">De cada 100 mortes</span>
+        <div class="faixa" aria-hidden="true">
+          <span class="p-frontal" style="flex: $m_frontal_css"></span>
+          <span class="p-atrop" style="flex: $m_atrop_css"></span>
+          <span class="p-resto" style="flex: $m_resto_css"></span>
+        </div>
+      </div>
+      <ul class="faixa-legenda">
+        <li><i class="p-frontal"></i><span><b>$frontal_pct_acidentes% → $frontal_pct_mortos%</b> colisão frontal: dos acidentes para as mortes</span></li>
+        <li><i class="p-atrop"></i><span><b>$atrop_pct_acidentes% → $atrop_pct_mortos%</b> atropelamento de pedestre</span></li>
+        <li><i class="p-resto"></i><span><b>$resto_pct_acidentes% → $resto_pct_mortos%</b> todos os outros tipos juntos</span></li>
+      </ul>
+    </div>
+
+    <ul class="indicadores" aria-label="Indicadores do período, Brasil">
+      <li><span class="ind-rotulo">Mortes, $periodo</span><span class="ind-valor">$mortos</span><span class="ind-contexto">Cerca de $mortos_por_dia por dia, além de $feridos_graves feridos graves.</span></li>
+      <li><span class="ind-rotulo">Mortes a cada 100 acidentes</span><span class="ind-valor">$mortos_por_100</span><span class="ind-contexto">$pct_acidentes_com_morte% dos acidentes tiveram pelo menos uma morte.</span></li>
+      <li><span class="ind-rotulo">À noite (18h às 6h)</span><span class="ind-valor">$taxa_noite<small>a cada 100</small></span><span class="ind-contexto">De dia, $taxa_dia. A noite tem $pct_acid_noite% dos acidentes e $pct_mortes_noite% das mortes.</span></li>
+      <li><span class="ind-rotulo">De janeiro a $parcial_ate</span><span class="ind-valor">$parcial_var_mortos_abs<small>% $parcial_var_mortos_sinal mortes</small></span><span class="ind-contexto">Contra os mesmos meses de 2025 ($parcial_mortos mortes em 2026). Ano parcial, fora das outras contas.</span></li>
+      <li><span class="ind-rotulo">São Paulo</span><span class="ind-valor">$sp_mortos<small>mortes</small></span><span class="ind-contexto">$sp_taxa a cada 100 acidentes, $sp_pos_taxa&ordm; entre 27 UFs, e $sp_top10_pct% das mortes do estado ficam em 10 trechos de 10 km.</span></li>
+    </ul>
+  </section>
+
+  <div class="filtro so-com-js" role="region" aria-label="Filtro por estado">
+    <span class="filtro-rotulo" id="filtro-rotulo">Ver os gráficos de</span>
+    <fieldset class="alternar" id="atalhos" aria-labelledby="filtro-rotulo">
+      <legend>Atalhos de estado</legend>
+      <button type="button" class="chip" data-uf="BR" aria-pressed="true">Brasil</button>
+      <button type="button" class="chip" data-uf="SP" aria-pressed="false">São Paulo</button>
+    </fieldset>
+    <label class="so-leitor" for="sel-uf">Escolher outro estado</label>
+    <select id="sel-uf"><option value="">Outro estado…</option></select>
+    <p class="filtro-estado" id="filtro-estado" aria-live="polite"></p>
+  </div>
+
+  <section class="secao" id="tipos" aria-labelledby="s1">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 1</span>
+      <h2 id="s1">Que tipo de acidente mata mais?</h2>
+      <p class="resposta">No Brasil, a colisão frontal: <strong>$frontal_taxa mortes a cada 100 acidentes</strong>, cerca de $frontal_vezes_traseira vezes a colisão traseira ($traseira_taxa), que é o tipo mais comum. O atropelamento vem logo depois, com $atrop_taxa.</p>
+      <p class="apoio so-com-js">Troque a medida para ver o total de mortes. Os gráficos seguem o estado escolhido no filtro.</p>
+    </div>
+    <div class="painel">
+      <div class="painel-topo so-com-js">
+        <fieldset class="alternar" id="medida-tipos">
+          <legend>Medida do gráfico de tipos</legend>
+          <button type="button" class="chip" data-medida="taxa" aria-pressed="true">A cada 100 acidentes</button>
+          <button type="button" class="chip" data-medida="mortos" aria-pressed="false">Total de mortes</button>
+        </fieldset>
+      </div>
+      <p class="painel-titulo so-com-js" id="tipos-titulo"></p>
+      <ul class="barras largas" id="graf-tipos" aria-describedby="tipos-titulo"></ul>
+      <div class="legenda-media so-com-js" id="tipos-legenda"></div>
+      <img class="reserva-img" src="graficos/tipos_mortos_por_100.png" alt="Mortes a cada 100 acidentes por tipo de acidente, Brasil" loading="lazy">
+    </div>
+  </section>
+
+  <section class="secao" id="causas" aria-labelledby="s2">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 2</span>
+      <h2 id="s2">E qual causa?</h2>
+      <p class="resposta">No Brasil, em número, <strong>$causa_mais_mortes</strong> ($causa_mais_mortes_qtd mortes). Na taxa, <strong>$causa_letal</strong>: $causa_letal_taxa mortes a cada 100 acidentes.</p>
+      <p class="apoio">A causa é a que o policial registrou no local. Ela mostra associação, não prova o motivo do acidente. Velocidade incompatível teve $velocidade_taxa a cada 100; álcool, $alcool_taxa.</p>
+    </div>
+    <div class="painel">
+      <div class="painel-topo so-com-js">
+        <fieldset class="alternar" id="medida-causas">
+          <legend>Medida do gráfico de causas</legend>
+          <button type="button" class="chip" data-medida="mortos" aria-pressed="true">Total de mortes</button>
+          <button type="button" class="chip" data-medida="taxa" aria-pressed="false">A cada 100 acidentes</button>
+        </fieldset>
+      </div>
+      <p class="painel-titulo so-com-js" id="causas-titulo"></p>
+      <ul class="barras largas" id="graf-causas" aria-describedby="causas-titulo"></ul>
+      <div class="legenda-media so-com-js" id="causas-legenda"></div>
+      <img class="reserva-img" src="graficos/causas_mortes.png" alt="Causas com mais mortes, Brasil" loading="lazy">
+    </div>
+  </section>
+
+  <section class="secao" id="quando" aria-labelledby="s3">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 3</span>
+      <h2 id="s3">Em que dia e horário?</h2>
+      <p class="resposta">No Brasil, à noite. Entre 18h e 6h acontecem $pct_acid_noite% dos acidentes e <strong>$pct_mortes_noite% das mortes</strong>. O horário mais letal é $celula_dia, $celula_faixa: $celula_taxa mortes a cada 100 acidentes.</p>
+      <p class="apoio">Sábado e domingo somam $pct_mortes_fds% das mortes. Cada quadrado é um dia da semana numa faixa de 3 horas; quanto mais escuro, mais letal.</p>
+    </div>
+    <div class="painel">
+      <div class="painel-topo so-com-js">
+        <fieldset class="alternar" id="medida-calor">
+          <legend>Medida do mapa de calor</legend>
+          <button type="button" class="chip" data-medida="taxa" aria-pressed="true">A cada 100 acidentes</button>
+          <button type="button" class="chip" data-medida="mortos" aria-pressed="false">Total de mortes</button>
+          <button type="button" class="chip" data-medida="acidentes" aria-pressed="false">Acidentes</button>
+        </fieldset>
+      </div>
+      <p class="painel-titulo so-com-js" id="calor-titulo"></p>
+      <div class="calor so-com-js" id="graf-calor" role="group" aria-describedby="calor-titulo"></div>
+      <div class="rampa so-com-js" id="calor-rampa"></div>
+      <img class="reserva-img" src="graficos/dia_hora_brasil.png" alt="Mortes a cada 100 acidentes por dia da semana e horário, Brasil" loading="lazy">
+      <img class="reserva-img" src="graficos/dia_hora_sp.png" alt="Mortes a cada 100 acidentes por dia da semana e horário, São Paulo" loading="lazy">
+    </div>
+  </section>
+
+  <section class="secao" id="condicoes" aria-labelledby="s4">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 4</span>
+      <h2 id="s4">A pista e o lugar pesam?</h2>
+      <p class="resposta">Muito. No Brasil, pista simples tem <strong>$pista_simples mortes a cada 100 acidentes</strong>, contra $pista_dupla na dupla. Área rural tem $rural; urbana, $urbana.</p>
+      <p class="apoio">Na chuva a taxa é menor ($chuva contra $ceu_claro com céu claro). Os dados não dizem o motivo; uma hipótese é que se dirige mais devagar.</p>
+    </div>
+    <div class="painel">
+      <p class="painel-titulo so-com-js" id="cond-titulo"></p>
+      <div id="graf-cond"></div>
+      <div class="legenda-media so-com-js" id="cond-legenda"></div>
+      <noscript><p class="nota-tabela">Os números por condição estão em resultados/06_condicoes.csv.</p></noscript>
+    </div>
+  </section>
+
+  <section class="secao" id="modelo" aria-labelledby="s5">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 5</span>
+      <h2 id="s5">Juntando tudo, o que mais aumenta a chance de morte?</h2>
+      <p class="resposta">Uma regressão logística olha as condições ao mesmo tempo. Mantidas as outras iguais, a chance de o acidente ter morte é <strong>$rc_atropelamento vezes maior no atropelamento</strong> e $rc_frontal vezes na colisão frontal. À noite, $rc_noite vezes.</p>
+      <p class="apoio">Vale para o Brasil todo, com os $acidentes acidentes de $periodo. O ponto é a estimativa; o traço, o intervalo de 95%. À direita da linha tracejada, a chance aumenta.</p>
+    </div>
+    <div class="painel">
+      <p class="painel-titulo">Razão de chances de o acidente ter morte<span>Escala multiplicativa: cada marca dobra ou divide por dois.</span></p>
+      <ul class="chances so-com-js" id="graf-chances" aria-label="Razão de chances por condição"></ul>
+      <div class="escala so-com-js" aria-hidden="true"><span></span><div class="escala-marcas" id="escala-chances"></div><span></span></div>
+      <noscript><p class="nota-tabela">Atropelamento $rc_atropelamento; colisão frontal $rc_frontal; área rural $rc_rural; noite $rc_noite; pista simples $rc_pista_simples; fim de semana $rc_fim_de_semana; chuva ou garoa $rc_chuva. Tabela completa em resultados/11_regressao_logistica.csv.</p></noscript>
+    </div>
+  </section>
+
+  <section class="secao" id="onde" aria-labelledby="s6">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 6</span>
+      <h2 id="s6">Em que estados e trechos?</h2>
+      <p class="resposta">As mortes se concentram em poucos lugares. Dividindo as rodovias em $br_trechos trechos de 10 km, <strong>os 5% com mais mortes somam $br_pct_mortos_top5% das mortes</strong> do país.</p>
+      <p class="apoio">Por estado, a maior taxa é de $uf_letal ($uf_letal_taxa a cada 100). $uf_mais_mortes tem mais mortes em número ($uf_mais_mortes_qtd). Toque num estado para filtrar o painel.</p>
+    </div>
+    <div class="painel">
+      <p class="painel-titulo so-com-js" id="uf-titulo">Mortes a cada 100 acidentes, por estado (2023 a 2025)<span>O estado escolhido no filtro fica em amarelo.</span></p>
+      <ul class="barras largas" id="graf-uf" aria-describedby="uf-titulo"></ul>
+      <div class="legenda-media so-com-js" id="uf-legenda"></div>
+      <img class="reserva-img" src="graficos/uf_mortos_por_100.png" alt="Mortes a cada 100 acidentes por estado" loading="lazy">
+    </div>
+  </section>
+
+  <section class="secao" id="estrada" aria-labelledby="s7">
+    <div class="secao-cabeca">
+      <span class="num">A estrada</span>
+      <h2 id="s7">Cada BR, trecho a trecho</h2>
+      <p class="resposta">Cada linha é uma rodovia federal do estado; cada traço, 10 km. Quanto mais escuro e alto o traço, mais mortes. Em SP, o pior é <strong>$sp_trecho1</strong>, com $sp_trecho1_mortos mortes em $sp_trecho1_acidentes acidentes.</p>
+      <p class="apoio">A tabela lista os 30 trechos com mais mortes do recorte e pode ser ordenada por qualquer coluna. Um trecho com uma única tragédia pode subir no ranking: veja a coluna de mortes por ano.</p>
+    </div>
+    <div class="painel">
+      <p class="painel-titulo so-com-js" id="estrada-titulo"></p>
+      <ul class="estradas so-com-js" id="graf-estradas" aria-describedby="estrada-titulo"></ul>
+      <div class="estrada-escala so-com-js" aria-hidden="true"><span></span><div><span>km 0</span><span id="km-max"></span></div><span></span></div>
+      <div class="legenda-estrada so-com-js" id="estrada-legenda"></div>
+      <img class="reserva-img" src="graficos/trechos_sp.png" alt="Os trechos de 10 km com mais mortes em São Paulo" loading="lazy">
+      <div class="tabela-rolagem so-com-js" tabindex="0" role="region" aria-label="Trechos com mais mortes, com rolagem">
+        <table id="tab-trechos">
+          <caption class="so-leitor">Os 30 trechos de 10 km com mais mortes no recorte escolhido, 2023 a 2025. Use os botões do cabeçalho para ordenar.</caption>
+          <thead><tr>
+            <th scope="col" class="num" data-campo="pos"><button type="button">#<span class="seta" aria-hidden="true"></span></button></th>
+            <th scope="col" data-campo="nome" data-tipo="texto"><button type="button">Trecho<span class="seta" aria-hidden="true"></span></button></th>
+            <th scope="col" data-campo="municipio" data-tipo="texto"><button type="button">Município<span class="seta" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-campo="mortos"><button type="button">Mortes<span class="seta" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-campo="acidentes"><button type="button">Acidentes<span class="seta" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-campo="taxa"><button type="button">A cada 100<span class="seta" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-campo="graves"><button type="button">Feridos graves<span class="seta" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-campo="noite"><button type="button">% à noite<span class="seta" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-campo="m2025"><button type="button">Mortes 2023 · 24 · 25<span class="seta" aria-hidden="true"></span></button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="nota-tabela so-com-js">"% à noite" é a parte dos acidentes do trecho entre 18h e 6h. Trechos sem número de BR na base ficam de fora. Nomes de município sem acento, como vêm da PRF.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="o-que-fazer" aria-labelledby="s8">
+    <div class="secao-cabeca">
+      <span class="num">Recomendação</span>
+      <h2 id="s8">O que priorizar em São Paulo</h2>
+      <p class="apoio">As rodovias estaduais (Anhanguera, Bandeirantes, Dom Pedro I) ficam com a Polícia Militar Rodoviária e não estão nesta base. Para a região de Campinas, o recorte federal cobre as ligações com o Sul de Minas, o Vale do Paraíba e o Rio.</p>
+    </div>
+    <ul class="recomendacoes">
+      <li><h3>Para a fiscalização</h3><p>$recomendacao1</p></li>
+      <li><h3>Para transportadoras e operações logísticas</h3><p>$recomendacao2</p></li>
+    </ul>
+  </section>
+
+  <section class="secao" id="como-foi-feito" aria-labelledby="s9">
+    <div class="secao-cabeca">
+      <span class="num">Método</span>
+      <h2 id="s9">Como foi feito</h2>
+      <p class="apoio">Os números desta página saem dos arquivos em resultados/, gerados por consultas SQL que o analise.py roda.</p>
+    </div>
+    <div>
+      <dl class="feito">
+        <div><dt>Fonte</dt><dd><a href="https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf">Dados abertos da PRF</a>, arquivo "Agrupados por ocorrência" (Datatran), um por ano.</dd></div>
+        <div><dt>Licença</dt><dd>dados abertos, que a <a href="https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf">página da PRF</a> descreve como "sem restrição de licenças" e de livre uso, reuso e redistribuição. Como dado aberto federal, segue o <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm">Decreto 8.777/2016</a> (reuso livre citando a fonte).</dd></div>
+        <div><dt>Período</dt><dd>$periodo completos ($acidentes acidentes). 2026 vai até $parcial_ate, entra só na comparação com os mesmos meses de 2025.</dd></div>
+        <div><dt>Medida</dt><dd>Mortes a cada 100 acidentes = mortes ÷ acidentes × 100. Conta as mortes registradas pela PRF no local; quem morreu depois, no hospital, pode não entrar.</dd></div>
+        <div><dt>Trecho</dt><dd>Estado + BR + faixa de 10 km do quilômetro informado. Causas, tipos e condições entram com 30 acidentes ou mais no recorte.</dd></div>
+        <div><dt>Estatística</dt><dd>Regressão logística (um acidente por linha, $acidentes linhas) com sete condições; intervalo de 95% para cada razão de chances. Intervalos de Poisson para comparar taxas.</dd></div>
+        <div><dt>Cuidados</dt><dd>A causa é a do registro policial e mostra associação, não causa. A base não traz o tipo de veículo por acidente. Em cerca de 3.800 acidentes por ano o total de pessoas não bate com a soma das partes; essa coluna não é usada.</dd></div>
+      </dl>
+      <div class="acoes">
+        <a class="botao botao-principal" href="https://github.com/CarvalhoO3/acidentes-rodovias-prf">Ver o código no GitHub</a>
+        <a class="botao" href="https://carvalhoo3.github.io/">Voltar ao portfólio</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <p>Fonte: Polícia Rodoviária Federal, dados abertos (Datatran), uso livre citando a fonte. Análise de dados históricos.</p>
+    <p>Luan Carvalho · SQL (SQLite) · Python (pandas, numpy, matplotlib)</p>
+  </footer>
+</main>
+
+<div class="dica" id="dica" aria-hidden="true"></div>
+
+<script id="dados" type="application/json">$dados_json</script>
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("com-js");
+  var D = JSON.parse(document.getElementById("dados").textContent);
+  var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var escopo = "BR";
+
+  // ---------- formatação ----------
+  function num(v, casas) {
+    if (v === null || v === undefined || isNaN(v)) return "sem dado";
+    return v.toLocaleString("pt-BR", { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 });
+  }
+  function taxa(m, a) { return a ? 100 * m / a : 0; }
+  function el(tag, cls, texto) { var e = document.createElement(tag); if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; }
+  function nomeEscopo(e) { return e === "BR" ? "Brasil" : D.nomes[e]; }
+  function noEscopo(e) { return e === "BR" ? "no Brasil" : "em " + D.nomes[e]; }
+  function geralEscopo(e) {
+    if (e === "BR") return { acidentes: D.geral.acidentes, mortos: D.geral.mortos };
+    var u = D.ufs[e]; return { acidentes: u[0], mortos: u[1] };
+  }
+  var DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+  var DIAS_LONGOS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  var FAIXAS = ["0h a 3h", "3h a 6h", "6h a 9h", "9h a 12h", "12h a 15h", "15h a 18h", "18h a 21h", "21h a 24h"];
+
+  // ---------- dica flutuante (mouse, toque e teclado) ----------
+  var dica = document.getElementById("dica");
+  function mostrarDica(alvo, linhas, x, y) {
+    dica.textContent = "";
+    linhas.forEach(function (l, i) { dica.appendChild(el(i === 0 ? "b" : "div", null, l)); });
+    if (x === undefined) { var r = alvo.getBoundingClientRect(); x = r.left + Math.min(r.width / 2, 160); y = r.top; }
+    dica.classList.add("visivel");
+    var w = dica.offsetWidth, h = dica.offsetHeight;
+    var left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
+    var top = y - h - 12; if (top < 60) top = y + 22;
+    dica.style.transform = "translate(" + Math.round(left) + "px," + Math.round(top) + "px)";
+  }
+  function esconderDica() { dica.classList.remove("visivel"); }
+  function ligarDica(alvo, linhas) {
+    var pegar = typeof linhas === "function" ? linhas : function () { return linhas; };
+    alvo.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") mostrarDica(alvo, pegar(e), e.clientX, e.clientY); });
+    alvo.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") mostrarDica(alvo, pegar(e), e.clientX, e.clientY); });
+    alvo.addEventListener("pointerleave", esconderDica);
+    alvo.addEventListener("focus", function () { if (alvo.matches(":focus-visible")) mostrarDica(alvo, pegar()); });
+    alvo.addEventListener("blur", esconderDica);
+  }
+  window.addEventListener("scroll", esconderDica, { passive: true });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") esconderDica(); });
+
+  function crescer(barras) {
+    if (calmo) return;
+    barras.forEach(function (b) { b.dataset.final = b.style.transform; b.style.transform = "scaleX(0)"; });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      barras.forEach(function (b, i) { b.style.transitionDelay = Math.min(i * 18, 360) + "ms"; b.style.transform = b.dataset.final; });
+      setTimeout(function () { barras.forEach(function (b) { b.style.transitionDelay = ""; }); }, 900);
+    }); });
+  }
+  function piscar(alvo) {
+    if (calmo || !alvo) return;
+    alvo.classList.remove("trocou"); void alvo.offsetWidth; alvo.classList.add("trocou");
+  }
+
+  function alternar(grupo, aoMudar) {
+    var botoes = grupo.querySelectorAll(".chip");
+    botoes.forEach(function (b) {
+      b.addEventListener("click", function () {
+        botoes.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        aoMudar(b.dataset.medida);
+      });
+    });
+  }
+
+  // ---------- barras horizontais ----------
+  // itens: [{nome, valor, rotulo, abaixo, marcada, dica:[...], aoClicar}]
+  // ao trocar medida ou estado, as barras com o mesmo nome mudam de tamanho em vez de piscar
+  function desenharBarras(lista, itens, max, media, chave) {
+    var primeira = lista.dataset.chave === undefined;
+    var antes = {};
+    lista.querySelectorAll(".barra").forEach(function (b) { antes[b.dataset.nome] = b.querySelector(".barra-cheia").style.transform; });
+    lista.dataset.chave = chave;
+    lista.textContent = "";
+    var cheias = [], mudar = [];
+    itens.forEach(function (it) {
+      var li = el("li");
+      var linha = el(it.aoClicar ? "button" : "div", "barra" + (it.ativa ? " ativa" : ""));
+      linha.dataset.nome = it.nome;
+      if (it.aoClicar) { linha.type = "button"; linha.addEventListener("click", it.aoClicar); }
+      else linha.tabIndex = 0;
+      var extra = el("span", "so-leitor", ". " + it.dica.slice(1).join(". "));
+      linha.appendChild(el("span", "barra-nome", it.nome));
+      var trilho = el("span", "barra-trilho");
+      var cheia = el("span", "barra-cheia" + (it.abaixo ? " abaixo" : "") + (it.marcada ? " marcada" : ""));
+      var final = "scaleX(" + Math.max(it.valor / max, 0.004) + ")";
+      cheia.style.transform = final;
+      if (!primeira && !calmo) { cheia.style.transform = antes[it.nome] || "scaleX(0)"; mudar.push([cheia, final]); }
+      trilho.appendChild(cheia);
+      if (media !== null) { var m = el("span", "barra-media"); m.style.left = (100 * media / max) + "%"; trilho.appendChild(m); }
+      linha.appendChild(trilho);
+      linha.appendChild(el("span", "barra-valor", it.rotulo));
+      linha.appendChild(extra);
+      ligarDica(linha, it.dica);
+      li.appendChild(linha); lista.appendChild(li); cheias.push(cheia);
+    });
+    if (primeira) crescer(cheias);
+    else if (mudar.length) requestAnimationFrame(function () { requestAnimationFrame(function () { mudar.forEach(function (p) { p[0].style.transform = p[1]; }); }); });
+  }
+
+  function legenda(alvo, partes) {
+    alvo.textContent = "";
+    partes.forEach(function (p) {
+      var s = el("span"); var i = el("i", p.classe || "");
+      if (p.cor) i.style.background = p.cor;
+      s.appendChild(i); s.appendChild(document.createTextNode(p.texto)); alvo.appendChild(s);
+    });
+  }
+  function legTaxa(media) {
+    return [
+      { cor: "var(--cobalto)", texto: "acima da média do recorte" },
+      { cor: "var(--abaixo)", texto: "abaixo da média" },
+      { classe: "tracejado", texto: "média " + noEscopo(escopo) + ": " + num(media, 1) }
+    ];
+  }
+
+  // ---------- 1 e 2. tipos e causas (mesma lógica) ----------
+  function graficoCategorias(cfg) {
+    var estado = { medida: cfg.medida };
+    function desenhar() {
+      var linhas = (D[cfg.chave][escopo] || []).map(function (l) { return { nome: l[0], acidentes: l[1], mortos: l[2], taxa: taxa(l[2], l[1]) }; });
+      var g = geralEscopo(escopo), media = taxa(g.mortos, g.acidentes);
+      var porTaxa = estado.medida === "taxa";
+      linhas.sort(function (a, b) { return porTaxa ? b.taxa - a.taxa : b.mortos - a.mortos; });
+      linhas = linhas.slice(0, cfg.limite);
+      var titulo = document.getElementById(cfg.chave + "-titulo");
+      titulo.textContent = (porTaxa ? "Mortes a cada 100 acidentes" : "Total de mortes") + ", por " + cfg.rotulo + ", " + nomeEscopo(escopo);
+      titulo.appendChild(el("span", null, cfg.nota));
+      var lista = document.getElementById("graf-" + cfg.chave);
+      if (!linhas.length) { lista.textContent = ""; lista.appendChild(el("li", "vazio", "Poucos acidentes neste estado para separar por " + cfg.rotulo + ".")); return; }
+      var max = Math.max.apply(null, linhas.map(function (l) { return porTaxa ? l.taxa : l.mortos; }).concat(porTaxa ? media : 0));
+      desenharBarras(lista, linhas.map(function (l, i) {
+        return {
+          nome: l.nome, valor: porTaxa ? l.taxa : l.mortos,
+          rotulo: porTaxa ? num(l.taxa, 1) : num(l.mortos),
+          abaixo: porTaxa && l.taxa < media, marcada: !porTaxa && i === 0,
+          dica: [l.nome, num(l.mortos) + " mortes em " + num(l.acidentes) + " acidentes", num(l.taxa, 1) + " mortes a cada 100 acidentes", nomeEscopo(escopo) + ", 2023 a 2025"]
+        };
+      }), max, porTaxa ? media : null, cfg.chave);
+      legenda(document.getElementById(cfg.chave + "-legenda"), porTaxa ? legTaxa(media)
+        : [{ cor: "var(--marca-texto)", texto: "o que mais matou" }, { cor: "var(--cobalto)", texto: "demais" }]);
+    }
+    alternar(document.getElementById("medida-" + cfg.chave), function (v) { estado.medida = v; desenhar(); });
+    return desenhar;
+  }
+  var desenharTipos = graficoCategorias({ chave: "tipos", medida: "taxa", rotulo: "tipo de acidente", limite: 16, nota: "Tipos com 30 acidentes ou mais no recorte." });
+  var desenharCausas = graficoCategorias({ chave: "causas", medida: "mortos", rotulo: "causa", limite: 12, nota: "As 12 primeiras, entre causas com 30 acidentes ou mais no recorte." });
+
+  // ---------- 3. mapa de calor ----------
+  // rampa de uma só cor (cobalto): claro = pouco, escuro = muito
+  var RAMPA = [[228, 232, 248], [150, 166, 236], [43, 69, 216], [16, 26, 92]];
+  function corRampa(t) {
+    t = Math.max(0, Math.min(1, t));
+    var pos = t * (RAMPA.length - 1), i = Math.min(Math.floor(pos), RAMPA.length - 2), f = pos - i;
+    var a = RAMPA[i], b = RAMPA[i + 1];
+    return "rgb(" + [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * f); }).join(",") + ")";
+  }
+  // texto em cima da cor: escolhe tinta ou branco, o que tiver mais contraste
+  function lum(rgb) {
+    var c = rgb.match(/\d+/g).map(function (v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  var LUM_TINTA = lum("rgb(24,32,45)");
+  function corTexto(fundo) { var l = lum(fundo); return (1.05 / (l + 0.05)) > ((l + 0.05) / (LUM_TINTA + 0.05)) ? "#fff" : "var(--tinta)"; }
+  document.getElementById("calor-rampa").innerHTML = "";
+  var estadoCalor = { medida: "taxa" };
+  var calor = document.getElementById("graf-calor");
+  function desenharCalor() {
+    var celulas = D.grade[escopo] || [];
+    var med = estadoCalor.medida;
+    function valor(c) { return med === "taxa" ? taxa(c[1], c[0]) : med === "mortos" ? c[1] : c[0]; }
+    var validas = celulas.filter(function (c) { return med !== "taxa" || c[0] >= 30; });
+    var max = Math.max.apply(null, validas.map(valor).concat(1));
+    var titulo = document.getElementById("calor-titulo");
+    titulo.textContent = { taxa: "Mortes a cada 100 acidentes", mortos: "Total de mortes", acidentes: "Total de acidentes" }[med] + " por dia e horário, " + nomeEscopo(escopo);
+    titulo.appendChild(el("span", null, med === "taxa" ? "Quadrados listrados têm menos de 30 acidentes: a taxa ali oscila muito." : "Soma de 2023 a 2025."));
+    calor.textContent = "";
+    calor.appendChild(el("span", "calor-cab"));
+    FAIXAS.forEach(function (f) { var c = el("span", "calor-cab", f.replace(" a ", "-")); c.setAttribute("aria-hidden", "true"); calor.appendChild(c); });
+    for (var d = 0; d < 7; d++) {
+      var rot = el("span", "calor-dia", DIAS[d]); rot.setAttribute("aria-hidden", "true"); calor.appendChild(rot);
+      for (var f = 0; f < 8; f++) {
+        (function (c, d, f) {
+          var v = valor(c), t = v / max, poucos = med === "taxa" && c[0] < 30;
+          var cel = el("span", "celula" + (poucos ? " poucos" : ""));
+          var fundo = corRampa(poucos ? Math.min(t, 0.25) : t);
+          cel.style.background = fundo;
+          cel.style.color = corTexto(fundo);
+          var vis = el("span", "v", med === "taxa" ? num(v, 1) : (v >= 1000 ? num(v / 1000, 1) + " mil" : num(v)));
+          vis.setAttribute("aria-hidden", "true"); cel.appendChild(vis);
+          var linhas = [DIAS_LONGOS[d] + ", " + FAIXAS[f], num(c[1]) + " mortes em " + num(c[0]) + " acidentes", num(taxa(c[1], c[0]), 1) + " mortes a cada 100 acidentes"];
+          if (poucos) linhas.push("Poucos acidentes: leia com cuidado");
+          cel.appendChild(el("span", "so-leitor", linhas.join(". ")));
+          ligarDica(cel, linhas);
+          calor.appendChild(cel);
+        })(celulas[d * 8 + f] || [0, 0], d, f);
+      }
+    }
+    var rampa = document.getElementById("calor-rampa"); rampa.textContent = "";
+    var barra = el("span", "rampa-barra"); barra.style.background = "linear-gradient(90deg," + [0, 0.33, 0.66, 1].map(corRampa).join(",") + ")";
+    rampa.appendChild(el("span", null, med === "taxa" ? "0" : "0"));
+    rampa.appendChild(barra);
+    rampa.appendChild(el("span", null, med === "taxa" ? num(max, 1) + " a cada 100" : num(max)));
+    rampa.setAttribute("aria-hidden", "true");
+    piscar(calor);
+  }
+  alternar(document.getElementById("medida-calor"), function (v) { estadoCalor.medida = v; desenharCalor(); });
+
+  // ---------- 4. condições ----------
+  var FATORES = ["Tipo de pista", "Área", "Fase do dia", "Tempo"];
+  function desenharCond() {
+    var linhas = D.condicoes[escopo] || [];
+    var g = geralEscopo(escopo), media = taxa(g.mortos, g.acidentes);
+    var alvo = document.getElementById("graf-cond"); alvo.textContent = "";
+    var tit = document.getElementById("cond-titulo");
+    tit.textContent = "Mortes a cada 100 acidentes, por condição, " + nomeEscopo(escopo);
+    tit.appendChild(el("span", null, "Valores com 30 acidentes ou mais no recorte. Tempo \"Ignorado\" fica de fora."));
+    var maxGeral = Math.max.apply(null, linhas.map(function (l) { return taxa(l[3], l[2]); }).concat(media));
+    FATORES.forEach(function (fator) {
+      var grupo = linhas.filter(function (l) { return l[0] === fator; });
+      if (!grupo.length) return;
+      alvo.appendChild(el("p", "grupo-titulo", fator));
+      var ul = el("ul", "barras largas"); alvo.appendChild(ul);
+      grupo.sort(function (a, b) { return taxa(b[3], b[2]) - taxa(a[3], a[2]); });
+      desenharBarras(ul, grupo.map(function (l) {
+        var tx = taxa(l[3], l[2]);
+        return { nome: l[1], valor: tx, rotulo: num(tx, 1), abaixo: tx < media,
+                 dica: [fator + ": " + l[1], num(l[3]) + " mortes em " + num(l[2]) + " acidentes", num(tx, 1) + " mortes a cada 100 acidentes"] };
+      }), maxGeral, media, "cond");
+    });
+    legenda(document.getElementById("cond-legenda"), legTaxa(media));
+    piscar(alvo);
+  }
+
+  // ---------- 5. razão de chances (fixo, Brasil) ----------
+  (function () {
+    var MIN = 0.5, MAX = 16;
+    function x(v) { return 100 * (Math.log(v) - Math.log(MIN)) / (Math.log(MAX) - Math.log(MIN)); }
+    var ul = document.getElementById("graf-chances");
+    D.modelo.forEach(function (m) {
+      var li = el("li", "chance"); li.tabIndex = 0;
+      li.appendChild(el("span", "chance-nome", m[0]));
+      var eixo = el("span", "chance-eixo"); eixo.setAttribute("aria-hidden", "true");
+      var um = el("span", "um"); um.style.left = x(1) + "%"; eixo.appendChild(um);
+      var ic = el("span", "ic"); ic.style.left = x(m[2]) + "%"; ic.style.width = (x(m[3]) - x(m[2])) + "%"; eixo.appendChild(ic);
+      var p = el("span", "ponto" + (m[1] < 1 ? " menor" : "")); p.style.left = x(m[1]) + "%"; eixo.appendChild(p);
+      li.appendChild(eixo);
+      li.appendChild(el("span", "chance-valor", num(m[1], 2)));
+      var linhas = [m[0], "Razão de chances: " + num(m[1], 2), "Intervalo de 95%: " + num(m[2], 2) + " a " + num(m[3], 2),
+        m[1] >= 1 ? "Chance de morte " + num(m[1], 1) + " vezes maior" : "Chance de morte menor"];
+      li.appendChild(el("span", "so-leitor", ". " + linhas.slice(1).join(". ")));
+      ligarDica(li, linhas);
+      ul.appendChild(li);
+    });
+    var marcas = document.getElementById("escala-chances");
+    [0.5, 1, 2, 4, 8, 16].forEach(function (v) { var s = el("span", null, num(v, v < 1 ? 1 : 0) + "×"); s.style.left = x(v) + "%"; marcas.appendChild(s); });
+  })();
+
+  // ---------- 6. estados ----------
+  var listaUf = document.getElementById("graf-uf");
+  function desenharUf() {
+    var media = taxa(D.geral.mortos, D.geral.acidentes);
+    var ufs = Object.keys(D.ufs).map(function (u) { var v = D.ufs[u]; return { uf: u, acidentes: v[0], mortos: v[1], graves: v[2], taxa: taxa(v[1], v[0]) }; });
+    ufs.sort(function (a, b) { return b.taxa - a.taxa; });
+    var max = Math.max.apply(null, ufs.map(function (u) { return u.taxa; }));
+    desenharBarras(listaUf, ufs.map(function (u) {
+      return {
+        nome: D.nomes[u.uf] + " (" + u.uf + ")", valor: u.taxa, rotulo: num(u.taxa, 1),
+        abaixo: u.taxa < media, marcada: u.uf === escopo, ativa: u.uf === escopo,
+        dica: [D.nomes[u.uf], num(u.mortos) + " mortes em " + num(u.acidentes) + " acidentes", num(u.taxa, 1) + " mortes a cada 100 acidentes", num(u.graves) + " feridos graves", "Clique para filtrar o painel"],
+        aoClicar: function () { escolher(u.uf, true); }
+      };
+    }), max, media, "uf");
+    legenda(document.getElementById("uf-legenda"), [
+      { cor: "var(--cobalto)", texto: "acima da média do Brasil" },
+      { cor: "var(--abaixo)", texto: "abaixo" },
+      { cor: "var(--marca-texto)", texto: "estado escolhido" },
+      { classe: "tracejado", texto: "Brasil: " + num(media, 1) }
+    ]);
+  }
+
+  // ---------- 7. a estrada ----------
+  var FAIXAS_MORTES = [[0, 0, "sem morte"], [1, 1, "1"], [2, 4, "2 a 4"], [5, 9, "5 a 9"], [10, 19, "10 a 19"], [20, 1e9, "20 ou mais"]];
+  function corMortes(m) {
+    if (!m) return "var(--asfalto-vazio)";
+    for (var i = 1; i < FAIXAS_MORTES.length; i++) if (m <= FAIXAS_MORTES[i][1]) return corRampa(0.2 + 0.8 * (i - 1) / (FAIXAS_MORTES.length - 2));
+  }
+  var UF_ESTRADA_PADRAO = "SP";
+  function desenharEstradas() {
+    var uf = escopo === "BR" ? UF_ESTRADA_PADRAO : escopo;
+    var brs = D.estradas[uf] || {};
+    var lista = document.getElementById("graf-estradas"); lista.textContent = "";
+    var tit = document.getElementById("estrada-titulo");
+    tit.textContent = "Rodovias federais " + noEscopo(uf) + ", em trechos de 10 km (2023 a 2025)";
+    tit.appendChild(el("span", null, escopo === "BR" ? "No recorte Brasil, o desenho mostra São Paulo. Escolha um estado no filtro para trocar." : "Ordenadas pelo total de mortes."));
+    var linhas = Object.keys(brs).map(function (b) {
+      var t = brs[b], m = 0, a = 0, fim = 0;
+      t.forEach(function (x) { m += x[2]; a += x[1]; fim = Math.max(fim, x[0] + 10); });
+      return { br: b, trechos: t, mortos: m, acidentes: a, fim: fim };
+    }).sort(function (a, b) { return b.mortos - a.mortos; });
+    var kmMax = Math.max.apply(null, linhas.map(function (l) { return l.fim; }).concat(10));
+    document.getElementById("km-max").textContent = "km " + num(kmMax);
+    linhas.forEach(function (l) {
+      var li = el("li", "estrada"); li.tabIndex = 0;
+      li.appendChild(el("span", "estrada-nome", "BR-" + l.br));
+      var asf = el("span", "asfalto"); asf.setAttribute("aria-hidden", "true");
+      l.trechos.forEach(function (t) {
+        var s = el("span", t[2] ? "morte" : "");
+        s.style.left = (100 * t[0] / kmMax) + "%";
+        s.style.width = "max(2px, calc(" + (100 * 10 / kmMax) + "% - 1px))";
+        s.style.background = corMortes(t[2]);
+        asf.appendChild(s);
+      });
+      li.appendChild(asf);
+      li.appendChild(el("span", "estrada-total", num(l.mortos)));
+      var pior = l.trechos.reduce(function (p, t) { return t[2] > p[2] ? t : p; }, [0, 0, -1]);
+      var resumo = ["BR-" + l.br + " " + noEscopo(uf), num(l.mortos) + " mortes em " + num(l.acidentes) + " acidentes, " + l.trechos.length + " trechos com acidente",
+        pior[2] > 0 ? "Pior trecho: km " + pior[0] + " a " + (pior[0] + 10) + ", " + num(pior[2]) + " mortes" : "Nenhuma morte registrada"];
+      li.appendChild(el("span", "so-leitor", resumo.join(". ")));
+      ligarDica(li, function (e) {
+        if (e && e.clientX !== undefined) {
+          var r = asf.getBoundingClientRect();
+          if (e.clientX >= r.left && e.clientX <= r.right) {
+            var km = Math.floor(((e.clientX - r.left) / r.width) * kmMax / 10) * 10;
+            var t = l.trechos.find(function (x) { return x[0] === km; });
+            if (t) return ["BR-" + l.br + ", km " + km + " a " + (km + 10), num(t[2]) + " mortes em " + num(t[1]) + " acidentes", t[1] ? num(taxa(t[2], t[1]), 1) + " a cada 100 acidentes" : ""];
+            return ["BR-" + l.br + ", km " + km + " a " + (km + 10), "Nenhum acidente com km registrado"];
+          }
+        }
+        return resumo;
+      });
+      lista.appendChild(li);
+    });
+    legenda(document.getElementById("estrada-legenda"), FAIXAS_MORTES.map(function (f) { return { cor: corMortes(f[0]), texto: f[2] + (f[0] === 0 ? "" : f[0] === 1 && f[1] === 1 ? " morte" : " mortes") }; }));
+    piscar(lista);
+  }
+
+  // tabela dos trechos
+  function celula(tr, texto, classe) { var td = el("td", classe, texto); tr.appendChild(td); return td; }
+  var tabTr = document.getElementById("tab-trechos"), ordTr = { campo: "pos", asc: true };
+  function ordenar(lista, estado) {
+    var c = estado.campo, s = estado.asc ? 1 : -1;
+    return lista.slice().sort(function (a, b) {
+      var x = a[c], y = b[c];
+      return (typeof x === "string" ? x.localeCompare(y, "pt-BR") : x - y) * s;
+    });
+  }
+  function marcarOrdem(tabela, estado) {
+    tabela.querySelectorAll("th[data-campo]").forEach(function (th) {
+      var ativo = th.dataset.campo === estado.campo;
+      if (ativo) th.setAttribute("aria-sort", estado.asc ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+      th.querySelector(".seta").textContent = ativo ? (estado.asc ? "▲" : "▼") : "";
+    });
+  }
+  function desenharTabela() {
+    var corpo = tabTr.tBodies[0]; corpo.textContent = "";
+    var linhas = (D.trechos[escopo] || []).map(function (t, i) {
+      return { pos: i + 1, nome: "BR-" + t[1] + "/" + t[0] + ", km " + t[2] + " a " + (t[2] + 10), municipio: t[3], acidentes: t[4],
+               mortos: t[6], graves: t[7], taxa: taxa(t[6], t[4]), anos: [t[8], t[9], t[10]], m2025: t[10], noite: t[11] };
+    });
+    if (!linhas.length) {
+      var tr0 = el("tr"), td0 = el("td", "vazio", "Nenhum trecho com morte neste recorte."); td0.colSpan = 9; tr0.appendChild(td0); corpo.appendChild(tr0);
+    }
+    ordenar(linhas, ordTr).forEach(function (l) {
+      var tr = el("tr");
+      celula(tr, num(l.pos), "num"); celula(tr, l.nome, "nome"); celula(tr, l.municipio);
+      celula(tr, num(l.mortos), "num"); celula(tr, num(l.acidentes), "num"); celula(tr, num(l.taxa, 1), "num");
+      celula(tr, num(l.graves), "num"); celula(tr, num(l.noite) + "%", "num"); celula(tr, l.anos.map(function (a) { return num(a); }).join(" · "), "num anos");
+      corpo.appendChild(tr);
+    });
+    marcarOrdem(tabTr, ordTr);
+  }
+  tabTr.querySelectorAll("th[data-campo]").forEach(function (th) {
+    th.querySelector("button").addEventListener("click", function () {
+      var campo = th.dataset.campo;
+      if (ordTr.campo === campo) ordTr.asc = !ordTr.asc;
+      else { ordTr.campo = campo; ordTr.asc = th.dataset.tipo === "texto" || campo === "pos"; }
+      desenharTabela();
+    });
+  });
+
+  // ---------- filtro global ----------
+  var sel = document.getElementById("sel-uf"), atalhos = document.querySelectorAll("#atalhos .chip");
+  Object.keys(D.nomes).sort(function (a, b) { return D.nomes[a].localeCompare(D.nomes[b], "pt-BR"); }).forEach(function (u) {
+    var o = el("option", null, D.nomes[u]); o.value = u; sel.appendChild(o);
+  });
+  function escolher(uf, rolar) {
+    escopo = uf;
+    atalhos.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.uf === uf ? "true" : "false"); });
+    var noAtalho = uf === "BR" || uf === "SP";
+    sel.value = noAtalho ? "" : uf;
+    sel.classList.toggle("escolhido", !noAtalho);
+    var g = geralEscopo(uf);
+    var estado = document.getElementById("filtro-estado"); estado.textContent = "";
+    estado.appendChild(el("strong", null, nomeEscopo(uf)));
+    estado.appendChild(document.createTextNode(": " + num(g.acidentes) + " acidentes, " + num(g.mortos) + " mortes, " + num(taxa(g.mortos, g.acidentes), 1) + " a cada 100"));
+    desenharTipos(); desenharCausas(); desenharCalor(); desenharCond(); desenharUf(); desenharEstradas(); desenharTabela();
+    if (rolar) document.getElementById("tipos").scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
+  }
+  atalhos.forEach(function (b) { b.addEventListener("click", function () { escolher(b.dataset.uf, false); }); });
+  sel.addEventListener("change", function () { escolher(sel.value || "BR", false); });
+
+  escolher("BR", false);
+})();
+</script>
+</body>
+</html>
